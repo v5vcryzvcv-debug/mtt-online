@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MTT">
+<meta name="theme-color" content="#0d1014">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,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XTdWa+IsYZf86YENN33vI2Dsb3+bOfvIMilJCMYY/uuxww89auh/X1r3zTnvt7bGKUlGBINSyogpievxlCR/9OILR6RUsNbUyyveGEfGhNKEHHRU/fTWqQ/ffwgky0a6Lza0ptNOGXTwzMGLPqy96vpPgOgXP5+cl2dlbTnLGJpMsO4ccOZhJSedNnzdyub/ufpjJxy/8QcTBvb3pTwaIfD3f15/769X+gK+Z586csK4gOPov9w3Y85ZYxe+X/7tSxZIRe5sU8bQoGcXhKLWZAn2r8dnXnP9BBWWjIFSxLx8F46274Mj0fcCET7+pGn+u1VWvlc5xABke+zK70545cXZhfmWUtSdmkFjlwmBv/jZJAB46NFN786rm/fm9mHjym64ZozuUgghdUfZ3f6zycCtv/5908LFjS/M3VbYv/BnP56YQpupq/7xLSsef/izssGFj/310Dtvm3LFdVNWfVp95rkftrU7vAt/pMcr3WirslLPm68dc+H/jJHtMYYoJYmA97UXKjZs7GBsj4bf9gA40kRCY1PspNPmvfLCNpHvlaaMvS168ulDP3zvhAnjAlKSEF9ggTCOWtM5Zw496PCBC9+reG5uBQDc+qvVkWDkRzdOHDTQ1wkfX5CqalbqsUf3O+GUoetWVD/8t80AcMfda9oa2664cuykCflGqhkHhzG88rtLXn9x46FHD7j1VwdtXFs/58x59aYerguh34OFjgimNvPgqYUfzfvm7OMHOW1Ro9SsfO9Tj28849wPO4IO7VmedLeDw/b6TXMMImAMQmH5rXM/fOyR9SLgMTy3bI9NPrjoow++edopg6QkZDtUBMbe9Hj4L342CUBPmVywbsWpm1bPefyvh/psKuyfc9vNk7rczNyYve6Hm3phiL+8dTJwHD4kd/miEzetPvWl547Kz+HePPvuOw7IqkuQki675uPm6pDW+trrl1RsD1til0odM40Mc+QLzhs27/0TxowPqPYY56gBRMBz/x/WXvidhckWEubz3PZ4ewM4OBf+nHyDD61NcTNcdtXiu25fznMt4MgYqI54UaH10kvH3H7LFOOvdmmCGPV/0beHjz+orHpT63vz6reWBzdu7tiwqeO1V6tUKP6d74yZMinfGJIpsW7CLiZfy7UTQkKMaw0nnzhg1rGDm6s63ny3Zmt5aMOmjs1bO15+tSraEjn9zGHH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">
+<title>MTT | Çevik Polis Alayı</title>
+<meta name="claude:search" content="Login ilə qorunan idman cədvəli tətbiqi. Daxil olduqdan sonra Sinə, Çiyin və Ayaq məşq proqramları göstərilir, hər hərəkət tamamlandıqca işarələnir, hər hərəkət üçün necə edilməsi izahı və video linki var. Girişdə yeni istifadəçi qeydiyyatı bölməsi, Azərbaycan bayrağı və Çevik Polis Alayı başlığı var. Giriş etdikdən sonra təqvimdə məşq edilən günlər işarələnir. Sol üstdəki menyu (☰) ilə təqvimə və şəxsi qeydlər bölməsinə keçmək olur. Bədən üzvləri üzrə (çiyin, biseps, triseps, biləy, boyun, sinə, kürək, ayaq, qarın) ayrıca məşq proqramları var. Tünd və açıq rejimi dəstəkləyir, telefon üçün uyğundur. Workout planner, gym tracker.">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6a7380;--accent:#e5252a;--line:#e3e6ea;--ok:#1fa35b;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1014;--card:#181c22;--text:#eef1f5;--muted:#9aa4b1;--line:#262c34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1014;--card:#181c22;--text:#eef1f5;--muted:#9aa4b1;--line:#262c34;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+body:has(#login:not(.hidden)) .wrap{max-width:none;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+h1{font-size:26px;margin:0 0 4px}
+.muted{color:var(--muted);font-size:14px}
+label{display:block;font-size:14px;margin:14px 0 6px;color:var(--muted)}
+input[type=text],input[type=password]{width:100%;padding:13px 14px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;margin-top:18px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:600}
+.err{color:var(--accent);font-size:14px;min-height:20px;margin-top:10px}
+#login{display:flex;align-items:center;min-height:80vh}
+#login .card{width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.out{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 12px;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.tab{padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:15px}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.ex{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.ex:first-of-type{border-top:0}
+.ex input{width:24px;height:24px;accent-color:var(--ok);flex:none}
+.ex b{display:block;font-size:16px}
+.ex.done b{text-decoration:line-through;color:var(--muted)}
+.ex span{font-size:13px;color:var(--muted)}
+.sets{margin-left:auto;font-weight:700;white-space:nowrap;font-size:15px}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;margin-top:14px}
+.item{border-top:1px solid var(--line);padding-bottom:12px}.item:first-child{border-top:0}
+.how{margin-left:36px;background:none;border:1px solid var(--line);color:var(--accent);border-radius:8px;padding:5px 12px;font-size:13px;font-weight:600}
+.info{margin:10px 0 0 36px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px}
+.info ol{padding-left:18px;margin:8px 0}.info li{margin:6px 0}
+.warn{color:var(--muted);font-size:13px}
+.vid{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700;text-decoration:none}
+.brand{text-align:center;margin-bottom:18px}
+.brand svg{display:block;margin:0 auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.brand h2{margin:14px 0;font-size:24px;letter-spacing:.5px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.atab{padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;font-weight:600;font-size:15px}
+.atab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:17px}
+.nav{background:var(--bg);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:10px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+#wd span{font-size:12px;color:var(--muted);padding:4px 0}
+.day{aspect-ratio:1;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;font-size:15px;padding:0}
+.day.today{border-color:var(--accent);font-weight:700}
+.day.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.burger{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:22px;line-height:1;flex:none}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:14px;display:flex;flex-direction:column}
+.mi{text-align:left;background:none;border:0;color:var(--text);padding:13px 12px;border-radius:10px;font-size:16px}
+.mi.on{background:var(--bg);font-weight:700;color:var(--accent)}
+textarea{width:100%;min-height:110px;margin-top:12px;padding:12px;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);resize:vertical}
+.note{border-top:1px solid var(--line);padding:12px 0}
+.nh{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.ndel{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:13px}
+.nt{white-space:pre-wrap;margin-top:6px;font-size:15px;word-break:break-word}
+.rm{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:15px;color:var(--text)}
+.rm input{width:20px;height:20px;accent-color:var(--accent)}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.profile-grid>div{min-width:0}.profile-grid input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}.profile-actions{display:flex;gap:8px;flex-wrap:wrap}.profile-actions .btn{flex:1;min-width:140px}.media-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.media-links a{display:inline-block;padding:8px 11px;border-radius:9px;border:1px solid var(--line);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none}.profile-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.hidden{display:none!important}
+
+/* Professional interface refresh */
+:root{--accent:#e11d2e;--bg:#0b0e12;--card:#151a21;--text:#f3f5f7;--muted:#98a3b2;--line:#28313c;--ok:#26b47a}
+body{background:radial-gradient(ellipse at 85% -10%,rgba(225,29,46,.14),transparent 38%),var(--bg)}
+.wrap{width:100%;max-width:680px;margin-left:auto;margin-right:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
+#login{width:100%;justify-content:center}#login>div{width:100%;max-width:560px;margin:0 auto}#app{width:100%;margin:0 auto}.card{width:100%;margin-left:auto;margin-right:auto}
+.top{position:sticky;top:0;z-index:12;padding:10px 0 14px;margin:-4px 0 16px;background:rgba(11,14,18,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+.top-brand{display:flex;align-items:center;gap:11px;min-width:0}.top-mark{width:42px;height:42px;border-radius:13px;background:#11151b;border:1px solid #4a4d35;display:grid;place-items:center;color:#ffec45;font-weight:900;font-size:13px;letter-spacing:1px}.top-copy{min-width:0}.top-copy h1{font-size:17px;line-height:1.2;white-space:nowrap}.top-copy .muted{font-size:12px;margin-top:3px}
+.burger{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:#171d25;color:var(--text);font-size:21px;flex:none}
+.profile-trigger{width:43px;height:43px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:linear-gradient(145deg,#343b46,#1a2028);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;box-shadow:0 5px 18px #0005}
+.top-actions{display:flex;align-items:center;gap:10px}
+.drawer-shade{position:fixed;inset:0;background:#0009;z-index:30;backdrop-filter:blur(3px)}
+.drawer{position:fixed;z-index:31;top:0;bottom:0;left:0;width:min(86vw,360px);overflow:auto;background:#11161d;border-right:1px solid #2a323e;padding:calc(22px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));box-shadow:20px 0 60px #0008;transform:translateX(-105%);transition:transform .25s ease}
+.drawer.open{transform:translateX(0)}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.drawer-head strong{font-size:18px}.drawer-close{border:1px solid var(--line);background:#1a2028;color:#fff;border-radius:10px;width:38px;height:38px;font-size:20px}
+.drawer-label{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#748091;margin:18px 8px 8px;text-transform:uppercase}
+.drawer-btn{display:flex;align-items:center;gap:12px;width:100%;border:1px solid transparent;background:transparent;color:#e7ebf0;border-radius:12px;padding:13px 12px;text-align:left;font-size:15px;margin:3px 0}.drawer-btn .di{width:28px;text-align:center;font-size:18px}.drawer-btn.active{background:#242b35;border-color:#394453;color:#fff}.drawer-btn:active{background:#303947}
+.drawer-divider{height:1px;background:#28313c;margin:16px 4px}.out{width:100%;padding:12px;border-radius:12px;border:1px solid #59333a;color:#ff9da6;background:#28191d;text-align:left;font-size:14px;margin-top:10px}
+.card{border-radius:20px;padding:18px;background:linear-gradient(155deg,#181f28,#12171e);box-shadow:0 12px 34px #0002;border-color:#29323d}
+.tabs{display:flex;overflow:auto;gap:8px;padding:2px 0 10px;margin-bottom:8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;min-width:92px;border-radius:13px;padding:11px 16px;background:#171e26;border-color:#2b3541}.tab.on{background:var(--accent);border-color:var(--accent)}
+#ttl{font-size:19px!important}.bar{height:7px;background:#29323c}.item{padding:12px 0 14px;border-color:#27313b}.ex{border:0;padding:8px 0}.ex b{font-size:15px}.sets{font-size:13px;color:#d8dee7}.how{margin:0 0 0 36px;border-radius:10px;padding:8px 12px;background:#202832;border-color:#354150;color:#ff929a}.info{margin:12px 0 0 0;padding:14px;background:#10161d;border:1px solid #2b3541;border-radius:16px}.info ol{padding-left:22px}.info li{padding-left:3px;line-height:1.45;margin:8px 0}.warn{background:#2a2418;color:#f3cc82;padding:10px 12px;border-radius:10px;line-height:1.4}
+.exercise-art{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin:12px 0 14px;border:1px solid #33404d;background:#101923}.art-caption{display:flex;justify-content:space-between;color:#9eabb9;font-size:10px;font-weight:800;letter-spacing:1px;margin-top:-4px;margin-bottom:10px}.media-links{margin-top:12px}.media-links a{border-radius:10px;background:#202832;border-color:#364252;color:#f1f4f8}.media-links a:first-child{display:none}
+.profile-trigger{outline-offset:3px}.profile-card-title{font-size:19px;font-weight:800;margin-bottom:5px}.profile-grid{gap:12px}.profile-grid input{border-radius:12px;background:#0d1218;border-color:#303b48}.profile-stat{background:#111a21;border-color:#34404b;border-radius:13px}.btn{border-radius:12px;background:linear-gradient(135deg,#e11d2e,#b81223);box-shadow:0 7px 18px #b8122333}.reset{padding:10px 0}.menu{display:none}
+@media(max-width:390px){.wrap{padding-left:12px;padding-right:12px}.top-copy h1{font-size:15px}.card{padding:15px}.profile-grid{grid-template-columns:1fr 1fr}}
+
+.service-legend{display:grid;gap:10px;margin:18px 0 8px;font-size:14px;color:#dce3eb}.service-legend span{display:flex;align-items:center;gap:9px}.legend-dot{width:13px;height:13px;border-radius:4px;display:inline-block}.legend-dot.duty{background:#dc2435}.legend-dot.after{background:#e58b25}.legend-dot.sport{background:#2d9b55}.day.duty{background:#dc2435;border-color:#dc2435;color:#fff}.day.after{background:#e58b25;border-color:#e58b25;color:#171717}.day.sport{background:#2d9b55;border-color:#2d9b55;color:#fff}.day.today{outline:2px solid #fff;outline-offset:2px}.service-legend{grid-template-columns:1fr}
+@media(max-width:390px){.wrap{padding-left:14px;padding-right:14px}.top{margin-left:0;margin-right:0}}
+
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.home-tile{background:#202c39;border:1px solid #344252;border-radius:14px;padding:17px 13px;text-align:left;color:var(--text);font:inherit}.home-tile b{display:block;font-size:15px}.home-tile small{display:block;color:#9ba9b8;margin-top:6px;font-size:12px}.leave-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0}
+.leave-month{background:#202c39;border:1px solid #344252;border-radius:13px;padding:14px 5px;color:var(--text);font:inherit;font-weight:700}
+.leave-month small{display:block;color:#9ba9b8;font-size:11px;font-weight:500;margin-top:5px}
+.leave-month.on{border-color:#2797ff;background:#17314a}
+.leave-details{border-top:1px solid var(--line);padding-top:15px;margin-top:14px}
+.leave-person{padding:10px 2px;border-bottom:1px solid #28323d}
+.leave-person.red{color:#ef777e}
+.shift-person{padding:11px 4px;border-bottom:1px solid #28323d}
+.shift-person small{color:#8f9baa;margin-right:10px}
+.admin-list{margin:12px 0}
+.admin-user{padding:10px;border-bottom:1px solid #28323d}
+.notice-banner{background:#152c40;border:1px solid #287fc0;border-radius:12px;padding:12px;margin:10px 0 15px}
+
+/* MTT authentication — clean, responsive mobile-first layout */
+#login{height:100svh;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(ellipse at 50% 0%,#123b5c 0%,#071827 42%,#050d16 100%)}
+.auth-shell{width:100%;max-width:520px;margin:0 auto;max-height:100%;overflow:hidden}
+.auth-hero{height:270px;position:relative;display:flex;align-items:center;gap:20px;padding:22px 26px 24px;overflow:hidden;background:linear-gradient(180deg,rgba(3,15,28,.18) 0%,rgba(3,15,28,.40) 52%,#061526 100%),linear-gradient(90deg,rgba(3,17,31,.78),rgba(3,17,31,.08));border-bottom:1px solid #1269a2}
+.auth-hero:before{content:"";position:absolute;inset:-4px;background:url('images/login-hero.webp') center 43%/cover no-repeat;filter:blur(1.15px);transform:scale(1.015);z-index:0}
+.auth-hero:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#087bd0,#27b7ff,#087bd0);z-index:2}
+.auth-brandmark{width:112px;height:132px;flex:none;display:grid;place-items:center;position:relative;z-index:1;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.auth-brandmark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 10px #000b)}
+.auth-brandcopy{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;min-width:0;color:#f3f8ff;text-shadow:0 2px 8px #000b}
+.auth-brandcopy h1{font-size:clamp(40px,11vw,54px);line-height:1;margin:0;font-weight:900;letter-spacing:2px}
+.auth-brandcopy b{font-size:18px}.auth-brandcopy span{font-size:13px;color:#d0dfed}
+.auth-card{position:relative;margin:18px 16px 0;padding:22px 20px 24px;border:1px solid #17669a;border-radius:26px;background:linear-gradient(155deg,#0a2035,#061525 82%);box-shadow:0 18px 42px #0007,inset 0 1px #ffffff0b}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;margin:0 0 22px;border:1px solid #19496c;border-radius:20px;background:#06182a}
+.auth-card .atab{min-height:54px;border-radius:15px;border:1px solid transparent;background:transparent;color:#dce9f6;font-size:15px;font-weight:800}
+.auth-card .atab.on{background:linear-gradient(120deg,#079bf7,#075fe4);box-shadow:0 7px 18px #0078df45}
+.auth-card label:not(.rm){display:block;margin:15px 0 8px;color:#e0ebf7;font-size:14px;font-weight:750}
+.auth-field{height:56px;display:flex;align-items:center;gap:12px;padding:0 14px;border:1px solid #285777;border-radius:15px;background:#06182b;box-shadow:inset 0 2px 8px #0003}
+.auth-field>span{font-size:18px;color:#9fc6e4}
+.auth-field input{flex:1;min-width:0;width:100%;height:100%;border:0!important;outline:0!important;background:transparent!important;color:#f4f8ff!important;font-size:16px!important;padding:0!important;box-shadow:none!important}
+.auth-field input::placeholder{color:#91a9bf}.eye{border:0;background:none;color:#dcecff;font-size:20px;padding:6px}
+.auth-options{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 2px 4px}
+.auth-options .rm{display:flex;align-items:center;gap:8px;color:#d3e0ec;font-size:13px}.auth-options .rm input{width:18px;height:18px;accent-color:#078cf0}
+.forgot{border:0;background:none;color:#28baff;font-size:12px;padding:4px}
+.auth-card .err{font-size:13px;min-height:0;margin-top:9px;color:#ff9da6}
+.auth-card .btn.auth-submit{width:100%;min-height:58px;margin-top:20px;border-radius:16px;background:linear-gradient(110deg,#079cf8,#075de3);border:1px solid #35aaff;box-shadow:0 9px 24px #006bd344;font-size:17px;font-weight:850}
+.auth-foot{display:flex;align-items:center;flex-direction:column;gap:4px;margin-top:24px;color:#9fb8ce;font-size:10px;letter-spacing:1.2px;text-align:center}
+.auth-crest{font-size:28px;line-height:1;color:#7da4c3;text-shadow:0 0 12px #168cff}.auth-foot b{color:#d6e5f4;font-size:11px}.auth-foot span{font-size:9px}
+@media(max-width:390px){.auth-hero{height:230px;padding:15px 18px;gap:13px}.auth-brandmark{width:92px;height:112px}.auth-brandcopy h1{font-size:42px}.auth-brandcopy b{font-size:15px}.auth-brandcopy span{font-size:11px}.auth-card{margin:12px 12px 0;padding:16px 15px 17px}.auth-card .atab{font-size:14px;min-height:48px}.auth-tabs{margin-bottom:14px}.auth-field{height:51px}.auth-foot{margin-top:15px}}
+@media(max-height:760px){.auth-hero{height:205px;padding-top:12px;padding-bottom:14px}.auth-brandmark{width:84px;height:100px}.auth-card{margin-top:10px;padding-top:13px;padding-bottom:14px}.auth-tabs{margin-bottom:10px}.auth-card label:not(.rm){margin:10px 0 6px}.auth-field{height:48px}.auth-card .btn.auth-submit{min-height:50px;margin-top:13px}.auth-foot{margin-top:12px}}
+/* Dashboard layout inspired by the approved MTT home concept */
+.home-screen{padding-bottom:94px}.home-hero{position:relative;display:flex;align-items:center;gap:18px;min-height:170px;padding:18px;border:1px solid #174d7a;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 80% 30%,#14517e 0,transparent 48%),linear-gradient(120deg,#071d35,#0b2947 60%,#101a2a);box-shadow:0 14px 32px #0004}.hero-emblem{width:104px;height:120px;flex:none;display:grid;place-items:center;border-right:1px solid #42708d;padding-right:12px}.hero-emblem img{width:92px;height:92px;object-fit:contain;border-radius:14px}.hero-copy{display:flex;flex-direction:column;gap:5px;position:relative;z-index:1}.hero-copy strong{font-size:38px;line-height:1.05;letter-spacing:1px}.hero-copy span{font-size:17px;font-weight:700}.hero-copy small{font-size:13px;color:#c2d4e5}.hero-figure{position:absolute;right:-38px;bottom:-55px;width:145px;height:200px;border-radius:55% 45% 0 0;background:linear-gradient(135deg,#142c43,#07111d);opacity:.75;transform:rotate(-12deg)}.welcome-row{display:flex;align-items:center;gap:14px;padding:24px 8px 18px}.welcome-avatar{width:48px;height:48px;border-radius:50%;background:#087ed8;color:#087ed8;position:relative;font-size:0;flex:none}.welcome-avatar:before{content:"";position:absolute;width:17px;height:17px;left:15px;top:7px;border-radius:50%;background:#55baff}.welcome-avatar:after{content:"";position:absolute;width:29px;height:16px;left:9px;bottom:6px;border-radius:18px 18px 8px 8px;background:#55baff}.welcome-row h2{font-size:20px;margin:0 0 4px}.welcome-row p{margin:0;color:#aab7c7;font-size:14px}.home-grid{gap:12px;margin:0}.home-tile{min-height:112px;display:flex;align-items:center;gap:12px;padding:14px 12px;background:linear-gradient(145deg,#111f30,#0d1928);border:1px solid #243e59;border-radius:19px;box-shadow:0 7px 18px #0002}.home-tile>span:nth-child(2){min-width:0;flex:1}.home-tile b{font-size:15px;line-height:1.25}.home-tile small{font-size:11px;line-height:1.35}.home-tile i{font-style:normal;font-size:25px;color:#b5c7d9}.tile-icon{width:42px;height:42px;display:grid;place-items:center;font-size:34px;font-weight:800;flex:none}.tile-icon.blue{color:#20a9ff}.tile-icon.violet{color:#9b6bff}.tile-icon.green{color:#24c77b}.tile-icon.red{color:#ff4054}.tile-icon.orange{color:#ff9d26}.tile-icon.purple{color:#a56cff}.home-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;padding:18px 6px;border:1px solid #243e59;border-radius:19px;background:#0d1928}.home-stats div{text-align:center;border-right:1px solid #2b4057}.home-stats div:last-child{border:0}.home-stats b{display:block;font-size:24px}.home-stats small{font-size:11px;color:#aebccd}.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(7,15,25,.96);border-top:1px solid #22364b;backdrop-filter:blur(18px)}.bottom-nav button{border:0;background:transparent;color:#dce5ef;font-size:11px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px}.bottom-nav b{font-size:25px;line-height:1.1}.bottom-nav button.on{color:#16aaff}.bottom-nav button.on b{font-size:28px}@media(max-width:390px){.home-tile{gap:8px;padding:11px 8px}.tile-icon{width:34px;font-size:28px}.home-tile b{font-size:13px}.home-tile small{font-size:10px}.hero-emblem{width:82px}.hero-emblem img{width:74px;height:74px}.hero-copy strong{font-size:32px}}
+
+/* Disable zoom gestures, but keep normal vertical scrolling in app sections. */
+html,body,#app,.wrap{touch-action:pan-y;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
+html,body{overscroll-behavior-y:none}
+.wrap{height:100dvh;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+body:has(#login:not(.hidden)) .wrap{height:100dvh;overflow:hidden}
+.auth-brandmark img,.hero-emblem img{display:block;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none}
+.auth-brandmark img{width:100%;height:100%;max-width:100%;max-height:100%}
+.hero-emblem img{width:92px;height:112px;object-fit:contain}
+/* Final mobile login fit: one screen, no vertical page scrolling. */
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body:has(#login:not(.hidden)){height:100%;min-height:0;overflow:hidden}
+body:has(#login:not(.hidden)) .wrap{height:100%;min-height:0;max-width:none;margin:0;padding:0;overflow:hidden}
+#login{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;box-sizing:border-box;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;align-items:stretch;justify-content:center}
+.auth-shell{width:100%;max-width:520px;height:100%;max-height:none;min-height:0;margin:0;display:grid;grid-template-rows:minmax(170px,29dvh) minmax(0,1fr);overflow:hidden}
+.auth-hero{height:auto;min-height:0;box-sizing:border-box;padding:14px 22px;gap:18px;background-color:#071827}
+.auth-hero:before{inset:0;background-position:50% 0%;background-size:cover;filter:blur(.55px);transform:scale(1.01)}
+.auth-brandmark{width:clamp(78px,22vw,108px);height:clamp(92px,23dvh,124px)}
+.auth-brandmark img{object-fit:contain}
+.auth-brandcopy h1{font-size:clamp(38px,10vw,52px)}
+.auth-brandcopy b{font-size:clamp(15px,4vw,18px)}
+.auth-brandcopy span{font-size:clamp(11px,3vw,13px)}
+.auth-card{min-height:0;overflow:hidden;box-sizing:border-box;margin:10px 14px max(8px,env(safe-area-inset-bottom));padding:clamp(12px,2.2dvh,20px) clamp(14px,4vw,20px);border-radius:24px;display:flex;flex-direction:column;justify-content:center}
+.auth-tabs{flex:none;margin:0 0 clamp(9px,1.7dvh,16px);padding:4px;gap:5px}
+.auth-card .atab{min-height:clamp(42px,6.2dvh,52px);font-size:clamp(13px,3.8vw,15px)}
+.auth-card label:not(.rm){margin:clamp(7px,1.2dvh,12px) 0 5px;font-size:13px}
+.auth-field{height:clamp(43px,6.1dvh,51px);flex:none;border-radius:14px}
+.auth-field input{font-size:15px!important}
+.auth-options{margin:clamp(9px,1.6dvh,15px) 2px 0}
+.auth-card .err{margin-top:4px;line-height:1.2}
+.auth-card .btn.auth-submit{min-height:clamp(47px,6.6dvh,56px);margin-top:clamp(10px,1.8dvh,17px);font-size:16px}
+.auth-foot{gap:2px;margin-top:clamp(10px,1.8dvh,17px);font-size:9px}
+.auth-crest{font-size:22px}
+.auth-foot b{font-size:10px}.auth-foot span{font-size:8px}
+@media(max-height:700px){
+ .auth-shell{grid-template-rows:minmax(145px,25dvh) minmax(0,1fr)}
+ .auth-card{padding-top:9px;padding-bottom:9px}
+ .auth-tabs{margin-bottom:7px}
+ .auth-card label:not(.rm){margin:6px 0 4px}
+ .auth-field{height:40px}
+ .auth-options{margin-top:7px}
+ .auth-card .btn.auth-submit{min-height:43px;margin-top:8px}
+ .auth-foot{margin-top:7px}
+}
+@media(max-width:360px){.auth-hero{gap:12px;padding-left:15px;padding-right:15px}.auth-brandmark{width:76px;height:90px}.auth-card{margin-left:9px;margin-right:9px;padding-left:12px;padding-right:12px}}
+
+
+/* Fixed top header: remains visible while every section scrolls. */
+.top{position:fixed!important;top:env(safe-area-inset-top,0px)!important;left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:680px!important;margin:0 auto!important;padding:10px 16px 14px!important;box-sizing:border-box!important;z-index:999!important;background:rgba(11,14,18,.98)!important;border-bottom:1px solid rgba(255,255,255,.10)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#app{position:relative;isolation:isolate}.wrap{padding-top:calc(86px + env(safe-area-inset-top))!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="login"><div class="auth-shell">
+  <div class="auth-hero">
+    <div class="auth-brandmark"><img src="icons/cevik-logo-transparent.png" alt="DİN Çevik Polis Alayı"></div>
+    <div class="auth-brandcopy"><h1>MTT</h1><b>Çevik Polis Alayı</b><span>Məşq və Təşkilat Tətbiqi</span></div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-tabs"><button class="atab on" id="tin" type="button">♙&nbsp; Daxil ol</button><button class="atab" id="treg" type="button">♙+&nbsp; Qeydiyyat</button></div>
+    <div id="fin">
+      <label for="u">İstifadəçi adı</label><div class="auth-field"><span>♙</span><input id="u" type="text" placeholder="İstifadəçi adı" autocomplete="username" autocapitalize="none"></div>
+      <label for="p">Parol</label><div class="auth-field"><span>♙</span><input id="p" type="password" placeholder="Parol" autocomplete="current-password"><button class="eye" type="button" data-eye="p" aria-label="Parolu göstər">◉</button></div>
+      <div class="auth-options"><label class="rm"><input type="checkbox" id="rem"> Məni xatırla</label></div>
+      <div class="err" id="err" role="status"></div><button class="btn auth-submit" id="go" type="button">⇥&nbsp; Daxil ol</button>
+    </div>
+    <div id="freg" class="hidden">
+      <label for="ru">İstifadəçi adı</label><div class="auth-field"><span>♙</span><input id="ru" type="text" placeholder="İstifadəçi adı" autocomplete="username" autocapitalize="none"></div>
+      <label for="rp">Parol (ən azı 4 simvol)</label><div class="auth-field"><span>♙</span><input id="rp" type="password" placeholder="Parol" autocomplete="new-password"><button class="eye" type="button" data-eye="rp">◉</button></div>
+      <label for="rp2">Parolu təkrarla</label><div class="auth-field"><span>♙</span><input id="rp2" type="password" placeholder="Parolu təkrarla" autocomplete="new-password"><button class="eye" type="button" data-eye="rp2">◉</button></div>
+      <div class="err" id="err2" role="status"></div><button class="btn auth-submit" id="reg" type="button">♙+&nbsp; Qeydiyyatdan keç</button>
+    </div>
+    <div class="auth-foot"><div class="auth-crest">☾</div><b>ÇEVİK POLİS ALAYI</b><span>MƏŞQ VƏ TƏŞKİLAT TƏTBİQİ</span></div>
+  </div>
+</div></div>
+
+<div id="app" class="hidden">
+  <div class="top">
+    <div class="top-brand"><button class="burger" id="bg" aria-label="Menyu">☰</button><div class="top-mark">DİN</div><div class="top-copy"><h1 id="vt">Məşq proqramı</h1><div class="muted">Salam, <span id="who"></span></div></div></div>
+    <div class="top-actions"><button class="profile-trigger" id="profile-open" aria-label="Profil">CA</button></div>
+  </div>
+  <div class="drawer-shade hidden" id="drawer-shade"></div>
+  <nav class="drawer" id="menu" aria-label="Əsas menyu">
+    <div class="drawer-head"><strong>İdarəetmə paneli</strong><button class="drawer-close" id="drawer-close" aria-label="Bağla">×</button></div>
+    <div class="drawer-label">Əsas bölmələr</div>
+    <button class="drawer-btn" data-v="home">⌂ Ana səhifə</button>
+    <button class="drawer-btn" data-v="service">Xidmət planı</button>
+    <button class="drawer-btn" data-v="shifts">Xidmət qrafiki</button>
+    <button class="drawer-btn" data-v="leave">Məzuniyyət qrafiki</button>
+    <button class="drawer-btn active" data-v="work">Məşq proqramı</button>
+    <button class="drawer-btn" data-v="cal">Məşq təqvimi</button>
+    <button class="drawer-btn" data-v="notes">Şəxsi qeydlər</button>
+    <button class="drawer-btn hidden" id="admin-menu" data-v="admin">Admin paneli</button>
+    <div class="drawer-label">Bədən bölgələri</div>
+    <div id="drawer-groups"></div>
+    <div class="drawer-divider"></div>
+    <button class="drawer-btn" data-v="profile"><span class="di">👤</span>Profil və hesab</button>
+    <button class="out" id="out">↪ Çıxış et</button>
+  </nav>
+  <div id="global-notice" class="notice-banner hidden"></div>
+  <div id="v-home" class="home-screen">
+    <section class="home-hero"><div class="hero-emblem"><img src="icons/cevik-logo-transparent.png" alt="DİN Çevik Polis Alayı"></div><div class="hero-copy"><strong>MTT</strong><span>Çevik Polis Alayı</span><small>Məşq və Təşkilat Təqvimi</small></div><div class="hero-figure" aria-hidden="true"></div></section>
+    <section class="welcome-row"><div class="welcome-avatar">●</div><div><h2>Xoş gəlmisən, <span id="home-who">İstifadəçi</span>!</h2><p>Lazım olan bölməni seç.</p></div></section>
+    <div class="home-grid">
+      <button class="home-tile" data-home="service"><span class="tile-icon blue">▦</span><span><b>Xidmət planı</b><small>Xidmət və idman günləri</small></span><i>›</i></button>
+      <button class="home-tile" data-home="shifts"><span class="tile-icon violet">♟</span><span><b>Xidmət qrafiki</b><small>1-ci, 2-ci, 3-cü növbə</small></span><i>›</i></button>
+      <button class="home-tile" data-home="leave"><span class="tile-icon green">▣</span><span><b>Məzuniyyət qrafiki</b><small>Aylıq məzuniyyət siyahısı</small></span><i>›</i></button>
+      <button class="home-tile" data-home="work"><span class="tile-icon red">━</span><span><b>Məşq proqramı</b><small>Bədən bölgələri və hərəkətlər</small></span><i>›</i></button>
+      <button class="home-tile" data-home="cal"><span class="tile-icon orange">▦</span><span><b>Məşq təqvimi</b><small>Gündəlik və həftəlik plan</small></span><i>›</i></button>
+      <button class="home-tile" data-home="notes"><span class="tile-icon purple">▤</span><span><b>Şəxsi qeydlər</b><small>Qeydlər, ölçülər və irəliləyiş</small></span><i>›</i></button>
+    </div>
+    <section class="home-stats"><div><b>4</b><small>Həftəlik məşq</small></div><div><b>12</b><small>Aylıq plan</small></div><div><b>100%</b><small>Hədəfə doğru</small></div></section>
+    <nav class="bottom-nav"><button class="on" data-home="home"><b>⌂</b>Ana səhifə</button><button data-home="cal"><b>▦</b>Təqvim</button><button data-home="work"><b>━</b>Məşq</button><button data-home="service"><b>▥</b>Xidmət</button><button id="bottom-profile"><b>○</b>Profil</button></nav>
+  </div>
+  <div id="v-work" class="hidden">
+  <div class="tabs" id="tabs"></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <b id="ttl" style="font-size:20px"></b><span class="muted" id="cnt"></span>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+    <div id="list"></div>
+    <button class="reset" id="reset">Bu günü sıfırla</button>
+  </div>
+  </div>
+  <div id="v-cal" class="hidden"><div class="card">
+    <div style="font-weight:700;font-size:18px;margin-bottom:10px">📅 Məşq təqvimi</div>
+    <div class="calhead"><button class="nav" id="pm">‹</button><b id="mt"></b><button class="nav" id="nm">›</button></div>
+    <div class="grid" id="wd"></div>
+    <div class="grid" id="cal"></div>
+    <div class="muted" id="cs" style="margin-top:12px"></div>
+    <button class="btn" id="today" style="margin-top:12px"></button>
+  </div></div>
+  <div id="v-service" class="hidden"><div class="card">
+    <div class="profile-card-title">Xidmət planı</div>
+    <p class="muted">İlk sutkalıq naryad gününü seç. Təqvim 3 günlük dövrə ilə gələcək ayları avtomatik hesablayacaq.</p>
+    <label for="service-start">İlk xidmət günün</label>
+    <input id="service-start" type="date" style="width:100%;padding:13px;border-radius:12px;border:1px solid #303b48;background:#0d1218;color:var(--text);font:inherit">
+    <button class="btn" id="service-save">Xidmət planını yadda saxla</button>
+    <div class="calhead" style="margin-top:22px"><button class="nav" id="spm">‹</button><b id="smt"></b><button class="nav" id="snm">›</button></div>
+    <div class="grid" id="swd"></div><div class="grid" id="scal"></div>
+    <div class="service-legend">
+      <span><i class="legend-dot duty"></i>Xidmət günü</span>
+      <span><i class="legend-dot after"></i>Naryaddan sonrakı gün</span>
+      <span><i class="legend-dot sport"></i>İdman günü</span>
+    </div>
+    <p class="muted" id="service-note">Başlanğıc tarixini seçdikdən sonra xidmət planı görünəcək.</p>
+  </div></div>
+
+  <div id="v-shifts" class="hidden"><div class="card">
+    <div class="profile-card-title">Xidmət qrafiki</div>
+    <p class="muted">Növbəni seçərək həmin növbənin əməkdaş siyahısına bax.</p>
+    <div class="tabs" id="shift-tabs">
+      <button class="tab on" data-shift="1">1-ci növbə</button>
+      <button class="tab" data-shift="2">2-ci növbə</button>
+      <button class="tab" data-shift="3">3-cü növbə</button>
+    </div>
+    <div id="shift-list"></div>
+  </div></div>
+  <div id="v-leave" class="hidden"><div class="card">
+    <div class="profile-card-title">Məzuniyyət qrafiki</div>
+    <p class="muted">Ayı seçərək həmin ayın məzuniyyət siyahısına bax.</p>
+    <div class="leave-grid" id="leave-months"></div>
+    <div id="leave-details" class="leave-details"></div>
+  </div></div>
+  <div id="v-admin" class="hidden"><div class="card">
+    <div class="profile-card-title">Admin paneli</div>
+    <p class="muted">İstifadəçilərin adlarını görmək və ümumi elanı yeniləmək üçün.</p>
+    <div id="admin-users" class="admin-list"></div>
+    <label for="admin-shared">Ümumi qrafik məlumatları (JSON)</label>
+    <textarea id="admin-shared" spellcheck="false" style="min-height:220px;font-family:ui-monospace,monospace" placeholder="Xidmət və məzuniyyət qrafikləri"></textarea>
+    <button class="btn" id="admin-shared-save">Qrafik dəyişikliklərini hamıya yayımla</button>
+    <p class="muted" id="admin-shared-status"></p>
+    <label for="admin-notice">Ümumi elan</label>
+    <textarea id="admin-notice" placeholder="Bütün istifadəçilərə görünəcək məlumat..."></textarea>
+    <button class="btn" id="admin-save">Elanı yadda saxla</button>
+    <p class="muted" id="admin-status"></p>
+  </div></div>
+  <div id="v-profile" class="hidden"><div class="card">
+    <div class="profile-card-title">👤 Şəxsi profil</div>
+    <div class="muted" style="margin-bottom:14px">Hesabın və məşq məlumatların bu telefonda saxlanılır. Başqa cihazla avtomatik sinxronlaşmır.</div>
+    <div class="profile-grid">
+      <div><label for="pr-name">Ad və soyad</label><input id="pr-name" type="text" placeholder="Ad Soyad"></div>
+      <div><label for="pr-login">Yeni login</label><input id="pr-login" type="text" autocapitalize="none" placeholder="login"></div>
+      <div><label for="pr-height">Boy (sm)</label><input id="pr-height" type="number" min="100" max="230" inputmode="decimal" placeholder="185"></div>
+      <div><label for="pr-weight">Çəki (kq)</label><input id="pr-weight" type="number" min="30" max="300" step="0.1" inputmode="decimal" placeholder="96"></div>
+    </div>
+    <div class="profile-stat" id="bmi-view">Boy və çəki daxil etdikdə BKİ hesablanacaq.</div>
+    <label for="pr-current">Dəyişiklikləri təsdiqləmək üçün hazırkı parol</label><input id="pr-current" type="password" autocomplete="current-password">
+    <label for="pr-newpass">Yeni parol (dəyişmək istəmirsənsə boş saxla)</label><input id="pr-newpass" type="password" autocomplete="new-password">
+    <label for="pr-confirm">Yeni parolu təkrarla</label><input id="pr-confirm" type="password" autocomplete="new-password">
+    <div class="err" id="pr-error"></div>
+    <button class="btn" id="pr-save">Profil məlumatlarını yadda saxla</button>
+  </div></div>
+  <div id="v-grp" class="hidden"><div class="card">
+    <div id="gw" class="warn" style="margin-bottom:8px"></div>
+    <div id="glist"></div>
+  </div></div>
+  <div id="v-notes" class="hidden"><div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:18px">📝 Qeydlərim</b><span class="muted" id="ncnt"></span></div>
+    <textarea id="ntext" placeholder="Qeydini bura yaz…"></textarea>
+    <button class="btn" id="nsave" style="margin-top:10px">Yadda saxla</button>
+    <div id="nlist" style="margin-top:14px"></div>
+  </div></div>
+</div>
+
+</div>
+
+<script>
+const PLAN = {
+  "Sinə": [
+    ["Bench Press", "", "3 × 10"],
+    ["Incline Dumbbell Press", "", "3 × 10"],
+    ["Shoulder Press", "", "3 × 10"],
+    ["Lateral Raises", "", "3 × 12"],
+    ["Triceps Pushdown", "", "3 × 12"],
+    ["Kardio (qaçış yolu)", "", "15 dəq"]
+  ],
+  "Çiyin": [
+    ["Lat Pulldown", "", "3 × 10"],
+    ["Seated Cable Row", "", "3 × 12"],
+    ["Dumbbell Row", "", "3 × 10"],
+    ["Face Pull", "", "3 × 12"],
+    ["Biceps Curl", "", "3 × 12"],
+    ["Hammer Curl", "", "3 × 12"],
+    ["Kardio", "", "15 dəq"]
+  ],
+  "Ayaq": [
+    ["Leg Press", "", "3 × 12"],
+    ["Squat", "", "3 × 10"],
+    ["Leg Extension", "", "3 × 12"],
+    ["Leg Curl", "", "3 × 12"],
+    ["Calf Raises", "", "3 × 15"],
+    ["Plank", "", "3 × 30 san."],
+    ["Kardio", "", "15 dəq"]
+  ]
+};
+const DETAIL = {
+"Bench Press":["Sinə, ön çiyin, triseps","Skamyada uzan, kürək kəmiklərini bir-birinə sıx, ayaqlar yerdə|Ştanqı çiyin enindən bir az geniş tut, sinənin ortasına endir|Sinədən yuxarı itələ, dirsəkləri tam kilidləmə|Enəndə nəfəs al, qalxanda ver","Belin skamyadan qalxması və ştanqın sinədən sıçraması"],
+"Incline Dumbbell Press":["Üst sinə","Skamyanı 30–45° maili qur|Hantelləri çiyin hizasında tut, ovuclar irəli|Yuxarı sıx, yuxarıda hantellər bir-birinə yaxınlaşsın|Yavaş endir","Skamyanı çox dik qurmaq (yük çiyinə keçir)"],
+"Shoulder Press":["Çiyin","Oturub kürəyi dayağa söykə|Hantelləri qulaq hizasında tut|Başın üstünə düz yuxarı sıx|Nəzarətlə başlanğıca endir","Belin əyilməsi və çox ağır çəki"],
+"Lateral Raises":["Orta çiyin","Ayaqda dur, hantellər yanda, dirsək bir az bükülü|Qolları yana, çiyin hizasına qədər qaldır|Yuxarıda 1 saniyə dayan|Yavaş endir","Çəkini yelləyərək qaldırmaq və çiyni qulağa çəkmək"],
+"Triceps Pushdown":["Triseps","Kabel qarşısında dur, dirsəkləri bədənə yapışdır|Dəstəyi aşağı itələ, qollar tam düzəlsin|Yavaş geri qaytar, dirsək 90° olana qədər|Yalnız qolun alt hissəsi hərəkət etsin","Dirsəklərin irəli-geri getməsi"],
+"Kardio":["Ürək və dözümlülük","2–3 dəq yavaş yeriş ilə qızın|Sürəti rahat qaçış tempinə qaldır, nəfəsin danışa biləcək qədər olsun|Dəstəyə yapışmadan qaç|Son dəqiqədə sürəti yavaşıt","Dəstəyə yapışıb qaçmaq və çox sürətli başlamaq"],
+"Lat Pulldown":["Kürək (lat)","Oturub budları yastıqla sabitlə|Dəstəyi çiyindən geniş tut|Çubuğu köksünün yuxarısına çək, dirsəklər aşağıya|Yavaş qaytar","Çubuğu boyun arxasına çəkmək və kürəyi çox arxaya əymək"],
+"Seated Cable Row":["Orta kürək","Oturub sinə dik, dizlər azca bükülü|Dəstəyi qarna doğru çək, kürək kəmiklərini sıx|Bir saniyə saxla|Qolları yavaş uzat, bel yuvarlanmasın","Bədəni irəli-geri yelləmək"],
+"Dumbbell Row":["Kürək, biseps","Bir əl və dizi skamyaya qoy, bel düz|Hanteli qarın tərəfə, dirsəyi arxaya çək|Yuxarıda kürəyi sıx|Yavaş endir, sonra tərəfi dəyiş","Gövdəni burub hanteli yelləmək"],
+"Face Pull":["Arxa çiyin, yuxarı kürək","Kabeli sifət hizasına qur, ip dəstək tut|İpi alnına doğru çək, dirsəklər yuxarıda|Kürək kəmiklərini sıx|Yavaş qaytar","Çox ağır çəki və dirsəklərin aşağı düşməsi"],
+"Biceps Curl":["Biseps","Ayaqda dur, hantellər yanda, ovuclar irəli|Dirsəkləri bədənə yapışdır, hanteli çiyinə qaldır|Yuxarıda sıx|Yavaş endir","Bədəni geri yelləmək"],
+"Hammer Curl":["Biseps və qol ön hissəsi","Hantellər yanda, ovuclar bir-birinə baxsın|Dirsək sabit, hanteli çiyinə qaldır|Yavaş endir","Çiyinləri qaldırmaq və yelləmək"],
+"Leg Press":["Budlar, bud arxası, popo","Arxanı yastığa tam söykə, ayaqlar çiyin eni|Platformanı dizlər 90° olana qədər endir|Daban ilə itələ, dizləri tam kilidləmə","Beli yastıqdan qaldırmaq və dizlərin içəri düşməsi"],
+"Squat":["Budlar, popo","Ayaqlar çiyin eni, ayaq ucları azca çölə|Sinə dik, popo geriyə, çömel|Budlar yerə paralel olanda daban ilə qalx|Dizlər ayaq ucuna doğru getsin","Dabanların qalxması, belin yuvarlanması, dizlərin içəri düşməsi"],
+"Leg Extension":["Ön budlar","Oturub dizi trenajor oxu ilə eyniləşdir|Ayaqları tam düzəlt, yuxarıda sıx|Yavaş endir","Çəkini sıçradaraq qaldırmaq"],
+"Leg Curl":["Arxa budlar","Trenajora yerləş, yastıq topuğun üstündə|Dabanları popoya doğru bük|Yuxarıda sıx, yavaş qaytar","Belin qalxması və tələsmək"],
+"Calf Raises":["Baldır","Ayaq uclarını platformaya qoy, daban boşluqda|Mümkün qədər yuxarı qalx|Yuxarıda 1 san. dayan, sonra tam aşağı en","Qısa amplituda və sıçrayış"],
+"Plank":["Qarın, bel, bədən sabitliyi","Dirsəklər çiyin altında, yerdə|Bədən başdan daban düz xətt|Qarını və popoyu sıx, normal nəfəs al|30 saniyə saxla","Belin çökməsi və ya popoun qalxması"]
+};
+const USER = "__no_default_account__", PASS = "__disabled__";
+let apiToken = localStorage.getItem("mtt-api-token") || "", apiRole = "user", sharedData = {};
+const LOCAL_USERS_KEY="mtt-local-users-v2", LOCAL_SHARED_KEY="mtt-local-shared-v2";
+function readLocalUsers(){try{return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY)||"{}")}catch{return {}}}
+function writeLocalUsers(v){localStorage.setItem(LOCAL_USERS_KEY,JSON.stringify(v))}
+function localToken(){const a=new Uint8Array(24);crypto.getRandomValues(a);return "local-"+[...a].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function localHash(salt,password){const bytes=new TextEncoder().encode(salt+":"+password);const digest=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function api(path, method="GET", data=null){
+  const headers = {"content-type":"application/json"};
+  if(apiToken) headers.authorization = "Bearer " + apiToken;
+  const response = await fetch("/api/" + path, {method, headers, ...(data ? {body:JSON.stringify(data)} : {})});
+  let result = {};
+  try { result = await response.json(); } catch(e) { throw new Error("Serverdən düzgün cavab alınmadı."); }
+  if(!response.ok) throw new Error(result.error || "Server xətası.");
+  return result;
+}
+const $ = id => document.getElementById(id);
+let cur = "Sinə", state = {};
+const opened = new Set();
+
+let me = USER, users = {}, vy = 0, vm = 0;
+const MONTHS = ["Yanvar","Fevral","Mart","Aprel","May","İyun","İyul","Avqust","Sentyabr","Oktyabr","Noyabr","Dekabr"];
+const WD = ["B.e","Ç.a","Çər","C.a","Cüm","Şən","Baz"];
+const pad = n => String(n).padStart(2, "0");
+const ds = (y, m, d) => y + "-" + pad(m + 1) + "-" + pad(d);
+const todayStr = () => { const t = new Date(); return ds(t.getFullYear(), t.getMonth(), t.getDate()); };
+function toggleDay(k) {
+  if (k > todayStr()) return;
+  const set = new Set(state.__days || []);
+  set.has(k) ? set.delete(k) : set.add(k);
+  state.__days = [...set]; save(); renderCal();
+}
+function renderCal() {
+  const days = new Set(state.__days || []), ts = todayStr();
+  $("mt").textContent = MONTHS[vm] + " " + vy;
+  $("wd").innerHTML = WD.map(w => "<span>" + w + "</span>").join("");
+  const first = (new Date(vy, vm, 1).getDay() + 6) % 7, n = new Date(vy, vm + 1, 0).getDate();
+  let h = "";
+  for (let i = 0; i < first; i++) h += "<i></i>";
+  for (let d = 1; d <= n; d++) {
+    const k = ds(vy, vm, d);
+    h += '<button class="day' + (days.has(k) ? " on" : "") + (k === ts ? " today" : "") + '" data-k="' + k + '">' + d + "</button>";
+  }
+  $("cal").innerHTML = h;
+  $("cal").querySelectorAll(".day").forEach(b => b.onclick = () => toggleDay(b.dataset.k));
+  const mc = [...days].filter(k => k.startsWith(vy + "-" + pad(vm + 1))).length;
+  $("cs").textContent = "Bu ay: " + mc + " məşq günü · Ümumi: " + days.size;
+  $("today").textContent = days.has(ts) ? "✔ Bu gün işarələnib (ləğv et)" : "✅ Bu gün məşq etdim";
+}
+let serviceMonthYear = new Date().getFullYear(), serviceMonth = new Date().getMonth();
+function serviceDateStatus(dateKey) {
+  const start = state.__serviceStart;
+  if (!start) return "";
+  const a = new Date(start + "T00:00:00Z"), b = new Date(dateKey + "T00:00:00Z");
+  const diff = Math.round((b-a)/86400000);
+  if (diff < 0) return "";
+  return ["duty", "after", "sport"][diff % 3];
+}
+function renderService() {
+  const inp = $("service-start"); if (inp && inp.value !== (state.__serviceStart || "")) inp.value = state.__serviceStart || "";
+  $("smt").textContent = MONTHS[serviceMonth] + " " + serviceMonthYear;
+  $("swd").innerHTML = WD.map(w => "<span>" + w + "</span>").join("");
+  const first = (new Date(serviceMonthYear, serviceMonth, 1).getDay()+6)%7, total = new Date(serviceMonthYear,serviceMonth+1,0).getDate();
+  let html = ""; for(let i=0;i<first;i++) html += "<i></i>";
+  for(let d=1;d<=total;d++) { const k=ds(serviceMonthYear,serviceMonth,d), st=serviceDateStatus(k); html += '<div class="day '+st+'" style="display:grid;place-items:center" title="'+({duty:"Xidmət günü",after:"Naryaddan sonrakı gün",sport:"İdman günü"}[st]||"")+'">'+d+'</div>'; }
+  $("scal").innerHTML = html;
+  $("service-note").textContent = state.__serviceStart ? "Başlanğıc: " + state.__serviceStart + ". Dövr: xidmət → naryaddan sonrakı gün → idman → təkrar." : "Başlanğıc tarixini seç və yadda saxla.";
+}
+function saveServicePlan() {
+  const v = $("service-start").value;
+  if (!v) { $("service-note").textContent = "Zəhmət olmasa ilk xidmət gününü seç."; return; }
+  state.__serviceStart = v; sharedData.serviceStart=v; save(); if(isAdmin())publishShared().catch(e=>alert("Sinxronizasiya xətası: "+e.message)); renderService();
+}
+let delAsk = null, curG = null;
+const openG = new Set();
+const GROUPS = {
+  cixin: ["Çiyin", "🏔️", [["Shoulder Press", "4 × 10"], ["Lateral Raises", "4 × 12–15"], ["Front Raise", "3 × 12"], ["Rear Delt Fly", "3 × 15"], ["Face Pull", "3 × 12"]]],
+  qol: ["Qol (biseps)", "💪", [["Barbell Curl", "4 × 10"], ["Biceps Curl", "3 × 12"], ["Hammer Curl", "3 × 12"], ["Concentration Curl", "3 × 12"]]],
+  triseps: ["Qol arxası (triseps)", "🦾", [["Triceps Pushdown", "4 × 12"], ["Skull Crusher", "3 × 10"], ["Overhead Triceps Extension", "3 × 12"], ["Close-Grip Bench Press", "3 × 10"], ["Bench Dips", "3 × 12"]]],
+  bilek: ["Biləy və qol önü", "✊", [["Wrist Curl", "3 × 15"], ["Reverse Wrist Curl", "3 × 15"], ["Farmer's Walk", "3 × 30 san."]]],
+  boyun: ["Boyun", "🧣", [["Neck Flexion", "2 × 12"], ["Neck Extension", "2 × 12"], ["Neck Side Raise", "2 × 12"], ["Shrugs", "3 × 12"]], "Boyun çox həssas bölgədir: yalnız yüngül müqavimət, yavaş hərəkət, ani çəkmə yoxdur. Ağrı və ya başgicəllənmə olarsa dərhal dayan."],
+  cine: ["Sinə (press)", "🛡️", [["Bench Press", "4 × 8–10"], ["Incline Dumbbell Press", "3 × 10"], ["Dumbbell Fly", "3 × 12"], ["Push-Up", "3 × maks."]]],
+  kurek: ["Kürək", "🦅", [["Lat Pulldown", "4 × 10"], ["Seated Cable Row", "3 × 12"], ["Dumbbell Row", "3 × 10"], ["Face Pull", "3 × 12"]]],
+  ayaq: ["Ayaq", "🦵", [["Squat", "4 × 8–10"], ["Leg Press", "3 × 12"], ["Romanian Deadlift", "3 × 10"], ["Lunges", "3 × 10"], ["Leg Extension", "3 × 12"], ["Leg Curl", "3 × 12"], ["Calf Raises", "4 × 15"]]],
+  qarin: ["Qarın", "🔥", [["Plank", "3 × 30 san."], ["Crunch", "3 × 15"], ["Leg Raise", "3 × 12"], ["Russian Twist", "3 × 20"]]]
+};
+Object.assign(DETAIL, {
+"Front Raise":["Ön çiyin","Hantellər ayaq önündə, ovuclar aşağı|Qolu düz, çiyin hizasına qədər önə qaldır|Yavaş endir","Bədəni yelləmək"],
+"Rear Delt Fly":["Arxa çiyin","Bədəni irəli əy, bel düz, hantellər aşağıda|Qolları yana, dirsək azca bükülü qaldır|Kürək kəmiklərini sıx, yavaş endir","Çox ağır çəki"],
+"Shrugs":["Trapesiya","Hantelləri yanda tut, ayaqda dur|Çiyinləri qulağa doğru düz yuxarı qaldır|1 san. saxla, yavaş endir","Çiyinləri fırlatmaq"],
+"Barbell Curl":["Biseps","Ştanqı çiyin enində tut, ovuclar yuxarı|Dirsək bədənə yapışıq, ştanqı çiyinə qaldır|Yavaş endir","Belin yellənməsi"],
+"Concentration Curl":["Biseps zirvəsi","Oturub dirsəyi daxili budun üstünə söykə|Hanteli çiyinə doğru qaldır, yuxarıda sıx|Yavaş endir","Çiyini qaldırmaq"],
+"Skull Crusher":["Triseps","Skamyada uzan, ştanq və ya hantel yuxarıda|Yalnız dirsəkdən bükərək alına doğru endir|Dirsəklər sabit, yenidən yuxarı düzəlt","Dirsəklərin yanlara açılması"],
+"Overhead Triceps Extension":["Triseps","Hanteli iki əllə başın arxasında tut|Dirsəkləri sabit saxlayıb yuxarı düzəlt|Yavaş endir","Dirsəklərin yana açılması"],
+"Close-Grip Bench Press":["Triseps, sinə","Ştanqı çiyin enində, dar tut|Dirsəkləri bədənə yaxın endir|Yuxarı itələ","Çox dar tutmaq (biləyə zərər verir)"],
+"Bench Dips":["Triseps","Əlləri skamyada arxada qoy, ayaqlar önə|Dirsəkləri bükərək en, bədən skamyaya yaxın olsun|Yuxarı itələ","Çiyinlərin önə düşməsi"],
+"Wrist Curl":["Qol önü (bükücülər)","Qolu dizə söykə, ovuc yuxarı, hantel tut|Biləyi yalnız yuxarı bük|Yavaş endir","Ağır çəki və tələsmək"],
+"Reverse Wrist Curl":["Qol önü (açıcılar)","Qolu dizə söykə, ovuc aşağı, yüngül hantel|Biləyi yuxarı qaldır|Yavaş endir","Ağır çəki"],
+"Farmer's Walk":["Tutuş gücü, biləy","Hər əldə ağır hantel tut|Dik dayanıb 30 saniyə yeri|Çiyinlər geridə, tutuş bərk","Gövdənin yana əyilməsi"],
+"Neck Flexion":["Boyun (ön)","Əlini alnına qoy, yüngül müqavimət ver|Çənəni sinəyə doğru yavaş əy|Yavaş qaytar","Sürətli və güclü hərəkət"],
+"Neck Extension":["Boyun (arxa)","Əlləri ənsəyə qoy, yüngül müqavimət ver|Başı yavaş geriyə it|Yavaş qaytar","Çox güclü itələmək"],
+"Neck Side Raise":["Boyun (yan)","Əlini başın yan tərəfinə qoy|Qulağı çiyinə doğru yavaş əy, əl yüngül müqavimət versin|Yavaş qaytar","Çiyini qaldırmaq"],
+"Dumbbell Fly":["Sinə","Skamyada uzan, hantellər yuxarıda, dirsək azca bükülü|Qolları yana qövslə aç, sinədə dartılma hiss et|Qövslə yuxarı qaytar","Çox ağır çəki, dirsəyi tam düzəltmək"],
+"Push-Up":["Sinə, triseps","Əllər çiyindən geniş, bədən düz xətt|Sinəni yerə yaxınlaşdır|Yuxarı itələ","Belin çökməsi"],
+"Lunges":["Budlar, popo","Bir ayaqla irəli addım at|Arxa diz yerə yaxınlaşana qədər çömel|Ön daban ilə itələyib qayıt","Ön dizin ayaq ucundan çox keçməsi"],
+"Romanian Deadlift":["Arxa budlar, popo","Ştanq bud önündə, dizlər azca bükülü|Popoyu geriyə itələyərək bədəni əy, bel düz|Budlarda dartılma hiss edib qalx","Belin yuvarlanması"],
+"Crunch":["Qarın","Arxası üstə uzan, dizlər bükülü|Çiyinləri yerdən azca qaldır, qarını sıx|Yavaş endir","Boynu əllə çəkmək"],
+"Leg Raise":["Aşağı qarın","Arxası üstə uzan, ayaqlar düz|Ayaqları 90° olana qədər qaldır|Yavaş endir, bel yerdə qalsın","Belin yerdən qalxması"],
+"Russian Twist":["Qarın yanları","Oturub bədəni geri əy, ayaqlar yerdən azca ayrı|Bədəni sağa-sola burub əlləri yana apar|Qarın sıxılı qalsın","Sürətli yellənmə"]
+});
+function exerciseArt(name) {
+  const n = name.toLowerCase();
+  let file = "ex-16.webp";
+  if (/bench press|barbell bench/.test(n)) file="ex-01.webp";
+  else if (/incline.*press|incline dumbbell/.test(n)) file="ex-02.webp";
+  else if (/fly|pec deck/.test(n)) file="ex-03.webp";
+  else if (/push.?up|bench dips/.test(n)) file="ex-04.webp";
+  else if (/shoulder press|military press/.test(n)) file="ex-05.webp";
+  else if (/lateral raise|side raise/.test(n)) file="ex-06.webp";
+  else if (/front raise|wrist curl|reverse wrist/.test(n)) file="ex-07.webp";
+  else if (/rear delt|reverse fly|face pull/.test(n)) file="ex-08.webp";
+  else if (/barbell curl|biceps curl|concentration curl|hammer curl/.test(n)) file="ex-09.webp";
+  else if (/triceps pushdown/.test(n)) file="ex-11.webp";
+  else if (/skull crusher|overhead triceps|neck flexion|neck extension/.test(n)) file="ex-12.webp";
+  else if (/lat pulldown|neck side/.test(n)) file="ex-13.webp";
+  else if (/seated cable row|dumbbell row|farmer/.test(n)) file="ex-14.webp";
+  else if (/squat|leg press|lunges|leg extension|leg curl|calf raise/.test(n)) file="ex-15.webp";
+  else if (/plank|crunch|leg raise|russian twist/.test(n)) file="ex-16.webp";
+  return '<img class="exercise-art" src="images/' + file + '" alt="' + name.replace(/&/g,"&amp;").replace(/"/g,"&quot;") + ' hərəkətinin icrası" loading="lazy">';
+}
+function panel(name, d) {
+  const q = encodeURIComponent(name + " exercise proper form");
+  const p = document.createElement("div"); p.className = "info";
+  p.innerHTML = exerciseArt(name) + '<div class="art-caption"><span>BAŞLANĞIC VƏZİYYƏTİ</span><span>HƏRƏKƏT SXEMİ</span></div><div class="muted">🎯 ' + d[0] + '</div><ol>' + d[1].split("|").map(s => "<li>" + s + "</li>").join("") + '</ol><div class="warn">⚠️ Tez-tez edilən səhv: ' + d[2] + '</div><div class="media-links"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + q + '">▶ Video dərsinə bax</a></div>';
+  return p;
+}
+function renderGrp() {
+  const g = GROUPS[curG], L = $("glist"); L.innerHTML = "";
+  $("gw").textContent = g[3] ? "⚠️ " + g[3] : "";
+  g[2].forEach(([name, sets], i) => {
+    const key = curG + i, d = DETAIL[name] || ["Hədəf əzələlər", "Hərəkəti yavaş və nəzarətlə icra et|Başlanğıc vəziyyətinə qayıtmazdan əvvəl əzələni sıx|Nəfəsi hərəkətə uyğun tənzimlə", "Hərəkəti yellənərək etmək və ağrıya baxmayaraq davam etmək"], box = document.createElement("div"); box.className = "item";
+    box.innerHTML = '<div class="ex" style="border:0;padding-bottom:6px"><div><b></b></div><div class="sets"></div></div>';
+    box.querySelector("b").textContent = name; box.querySelector(".sets").textContent = sets;
+    {
+      const btn = document.createElement("button"); btn.className = "how"; btn.style.marginLeft = "0";
+      btn.textContent = openG.has(key) ? "Bağla ▲" : "İzah, şəkil və video ▼";
+      btn.onclick = () => { openG.has(key) ? openG.delete(key) : openG.add(key); renderGrp(); };
+      box.appendChild(btn);
+      if (openG.has(key)) box.appendChild(panel(name, d || ["Hərəkət texnikası", "Bu hərəkətin düzgün icrasını şəkilli və video təlimatlarda yoxla. Hərəkəti yavaş və nəzarətlə et.", "Ağrı hiss etdikdə dayan və ağır çəkidən istifadə etmə."]));
+    }
+    L.appendChild(box);
+  });
+}
+
+let SHIFT_LISTS = {
+  1: ["Məsimov Eldəniz Fazil","Qafarov Cahid Elşad","Məhərrəmov Oqtay İlham","Namazov Abbas İbrahim","Əliyev Təyyar Hüseynəli","İsayev Ruhulla İsa","Bağırov Ramin Rasim","Allahverdiyev Azər Şahəddin","Həsənəliyev Fərahim Bəkir","Qocayev Davud Məmməd","Əmirli Xəlil Mehman","Sədullayev Kərimağa Oktay","Əliyev Fuad Fizuli","Qafarlı Həsən Əli","Vəliyev Hüseyn Elşən","Quliyev Araz Rasim","Məmmədov Vüqar Araz","İslamov Elmur Məhərrəməli","Fərəcov Vüsal Elxan","Darçınov Vasif Murad","Allahverdiyev Cavid Rasim"],
+  2: ["Şirinov Orxan Tamerlan","Tahir​​ov Valeh Almazxan","Ömərov İsmayıl Vəliyəddin","Paşayev Orxan Səbuhi","Bəkirov Xəyal Rafiq","Şabanov Vasif Əkrəm","Ağayev Hakim Etibar","Qasımov Saqi Talif","Fərəcov Amal Elxan","Abbasov Şirxan Daşqın","Məmmədli Vüqar Musa","Məmmədov İmran Kamran","Şükürov Pərvin Şükran","Məmmədov Möhlət Möhhübət","Qafarov Kamil Amil","Məhərrəmli Surxay Salman","Məmmədov Rəşad Əşrəf","Süleymanov Elçin Elman","Cabbarov Azər Məhəmməd","Şirvanov Rusif Dadaşxan"],
+  3: ["Hüseynli Tural Novruz","Orucov Elnur Vəlxam","Həsənov Əlizaman Pənah","Qurbanov Şirvan Ələsgər","Vəliməmmədli Rövşən Rahim","Qafarlı Rəfail Abbas","İsmayılov Vəli Bayram","Zeynalov Elvin Həkimxan","Mehdiyev Araz Əzizoviç","Əliyev Nicat Əbdülağa","Hacızadə Elfaq İlham","Abbasov Siyavuş Gülmalı","Rzayev Fizuli Paşa","Feyzullayev Fail Faiq","Bağırov Mirnahid Zaur","İsmayılov Samir Saleh","Allahverdiyev Cavad Valeh","Şükürov Ziyad Etibar","Novruzov Məhəmməd Məmməd","Hacıyev Bahadur Füzuli"]
+};
+let LEAVE_LISTS = {
+ "Yanvar":[["Tahir​​ov Valeh Almazxan (MK)",0],["İsayev Ruhulla İsa (Aero, Kamaz)",0],["Həsənəliyev Fərahim Bəkir",0],["Qasımov Saqi Talif (Count)",0],["Allahverdiyev Cavad Valeh",0],["Bağırov Mirnahid Zaur (Opera)",1],["Məmmədov Elmar Azad (Ezam)",0]],
+ "Fevral":[["Orucov Elnur Vəlxam (MK)",0],["Həsənov Əlizaman Pənah",0],["İsmayılov Vəli Bayram (Count)",0],["Abbasov Şirxan Daşqın (Count)",1],["Abbasov Siyavuş Gülmalı (Toma)",0],["Məhərrəmli Surxay Salman (Opera)",1],["Allahverdiyev Cavid Rasim (patrul)",0]],
+ "Mart":[["Hüseynli Tural Novruz (MK)",0],["Qafarlı Rəfail Abbas (Count)",0],["Məhərrəmov Oqtay İlham (Aer)",0],["Hacızadə Elfaq İlham (Toma sür)",0],["İslamov Elmur Məhərrəməli (HD)",0],["Məmmədov Vüqar Araz (Spri,Hd)",0]],
+ "Aprel":[["Əliyev Nicat Əbdülağa (Count)",0],["Fərəcov Amal Elxan (Count)",0],["Əliyev Elnur Mürsəl (Ezam)",0],["Feyzullayev Fail Faiq (Toma sür)",1],["Hacıyev Bahadur Füzuli (Hd)",0],["Fərəcov Vüsal Elxan (Spri,Hd)",0]],
+ "May":[["Əliyev Təyyar Hüseynəli (Aer)",0],["Allahverdiyev Azər Şahəddin (Count)",1],["Ağayev Hakim Etibar (Count)",0],["Süleymanov Elçin Elman (SpriçHd)",0],["Qafarov Kamil Amil (Toma sür)",1],["Əliyev Fuad Fizuli (Opera)",1],["Şirvanov Rusif Dadaşxan (Spri,Hd)",0]],
+ "İyun":[["Məsimov Eldəniz Fazil (MK)",0],["Vəliməmmədli Rövşən Rahim",0],["Qocayev Davud Məmməd (Count)",0],["Məmmədov Möhlət Möhhübət",1],["İsmayılov Samir Saleh (Opera)",1],["Vəliyev Hüseyn Elşən (Opera)",0],["Səmədzadə Səbuhi İbrahim (County)",0]],
+ "İyul":[["Qafarov Cahid Elşad (MK)",0],["Qurbanov Şirvan Ələsgər (Aer)",0],["Şabanov Vasif Əkrəm (Count)",0],["Əmirli Xəlil Mehman (Count)",0],["Qafarlı Həsən Əli (Toma sür)",0],["Rzayev Fizuli Paşa (Opera)",1],["Şükürov Ziyad Etibar (Spri,Hd)",0]],
+ "Avqust":[["Şirinov Orxan Tamerlan (MK)",0],["Namazov Abbas İbrahim (Aer)",0],["Paşayev Orxan Səbuhi (Aer)",0],["Məmmədli Vüqar Musa (Count)",1],["Mehdiyev Araz Əzizoviç (County)",0],["Novruzov Məhəmməd Məmməd (Opera)",0],["Məmmədov İmran Kamran (Toma)",1],["Şükürov Pərvin Şükran (Opera)",1]],
+ "Sentyabr":[["Bəkirov Xəyal Rafiq (Aer)",1],["Bağırov Ramin Rasim (Count)",0],["Məmmədov Rəşad Əşrəf (coun,hd)",0],["Sədullayev Kərimağa Oktay (Toma)",1],["Quliyev Araz Rasim (Opera)",1],["Darçınov Vasif Murad (patrul)",0],["Qurbanlı Bilal Səttar (County)",0]],
+ "Oktyabr":[["Ömərov İsmayıl Vəliyəddin",0],["Cabbarov Azər Məhəmməd",0],["Zeynalov Elvin Həkimxan",0]],
+ "Noyabr":[["Poladlı Vüsal Mübariz",0],["Rüstəmov Elxan Şahin",0],["Aslanov Aslan Əsəf",0]],
+ "Dekabr":[["Hüseynov Şəhriyar Hicran",0],["Hüseynov Sadıx Fərman",0],["Əhmədov Eltun Vaqif",0]]
+};
+let selectedLeaveMonth = "Yanvar", selectedShift = 1;
+function renderShiftList(){
+ const box=$("shift-list"); if(!box)return;
+ box.innerHTML=SHIFT_LISTS[selectedShift].map((n,i)=>'<div class="shift-person"><small>'+(i+1)+'.</small>'+n+'</div>').join("");
+ document.querySelectorAll("[data-shift]").forEach(b=>b.classList.toggle("on",Number(b.dataset.shift)===selectedShift));
+}
+function renderLeave(){
+ const box=$("leave-months"); if(!box)return;
+ box.innerHTML=MONTHS.map(m=>'<button class="leave-month'+(m===selectedLeaveMonth?' on':'')+'" data-month="'+m+'">'+m+'<small>'+((LEAVE_LISTS[m]||[]).length)+' əməkdaş</small></button>').join("");
+ box.querySelectorAll("[data-month]").forEach(b=>b.onclick=()=>{selectedLeaveMonth=b.dataset.month;renderLeave();});
+ $("leave-details").innerHTML='<h3>'+selectedLeaveMonth+'</h3>'+LEAVE_LISTS[selectedLeaveMonth].map((x,i)=>'<div class="leave-person'+(x[1]?' red':'')+'">'+(i+1)+'. '+x[0]+'</div>').join("");
+}
+
+const VIEWS = { home:["v-home","Ana səhifə"], shifts:["v-shifts","Xidmət qrafiki"], leave:["v-leave","Məzuniyyət qrafiki"], admin:["v-admin","Admin paneli"], work: ["v-work", "Məşq proqramı"], cal: ["v-cal", "Təqvim"], service: ["v-service", "Xidmət planı"], notes: ["v-notes", "Qeydlər"], profile: ["v-profile", "Profilim"] };
+function show(v) {
+  const isG = v.startsWith("g:");
+  if (isG) curG = v.slice(2);
+  for (const k in VIEWS) $(VIEWS[k][0]).classList.toggle("hidden", isG || k !== v);
+  $("v-grp").classList.toggle("hidden", !isG);
+  $("vt").textContent = isG ? GROUPS[curG][0] : VIEWS[v][1];
+  if (isG) renderGrp();
+  document.querySelectorAll(".drawer-btn").forEach(b => b.classList.toggle("active", b.dataset.v === v));
+  if (v === "cal") renderCal();
+  if (v === "shifts") renderShiftList();
+  if (v === "leave") renderLeave();
+  if (v === "admin") renderAdmin();
+  if (v === "service") renderService();
+  if (v === "notes") renderNotes();
+  if (v === "profile") renderProfile();
+}
+function fmt(t) { const d = new Date(t); return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear() + ", " + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+function renderNotes() {
+  const L = $("nlist"); L.innerHTML = "";
+  const arr = (state.__notes || []).slice().sort((a, b) => b.t - a.t);
+  $("ncnt").textContent = arr.length ? arr.length + " qeyd" : "";
+  if (!arr.length) { const e = document.createElement("div"); e.className = "muted"; e.textContent = "Hələ qeyd yoxdur."; L.appendChild(e); return; }
+  arr.forEach(n => {
+    const c = document.createElement("div"); c.className = "note";
+    const h = document.createElement("div"); h.className = "nh";
+    const d = document.createElement("span"); d.textContent = fmt(n.t);
+    const b = document.createElement("button"); b.className = "ndel";
+    b.textContent = delAsk === n.t ? "Silinsin? Bəli" : "🗑";
+    b.onclick = () => {
+      if (delAsk === n.t) { state.__notes = state.__notes.filter(x => x.t !== n.t); delAsk = null; save(); }
+      else delAsk = n.t;
+      renderNotes();
+    };
+    h.appendChild(d); h.appendChild(b);
+    const p = document.createElement("div"); p.className = "nt"; p.textContent = n.text;
+    c.appendChild(h); c.appendChild(p); L.appendChild(c);
+  });
+}
+function addNote() {
+  const v = $("ntext").value.trim(); if (!v) return;
+  const arr = state.__notes || []; let t = Date.now();
+  while (arr.some(x => x.t === t)) t++;
+  arr.push({ t, text: v }); state.__notes = arr; save();
+  $("ntext").value = ""; renderNotes();
+}
+function getMainAccount() { return null; }
+function profileKey(u) { return "idman-profile:" + u; }
+function getProfile(u = me) { try { return JSON.parse(localStorage.getItem(profileKey(u)) || "{}"); } catch (e) { return {}; } }
+function renderProfile() {
+  const pr = getProfile();
+  $("pr-name").value = pr.name || me; $("pr-login").value = me;
+  $("pr-height").value = pr.height || ""; $("pr-weight").value = pr.weight || "";
+  $("pr-current").value = $("pr-newpass").value = $("pr-confirm").value = ""; $("pr-error").textContent = ""; updateBMI();
+}
+function updateBMI() { const h=Number($("pr-height").value)/100,w=Number($("pr-weight").value);$("bmi-view").textContent=h>0&&w>0?"BKİ: "+(w/(h*h)).toFixed(1)+" · Bu göstərici təkbaşına sağlamlıq diaqnozu deyil.":"Boy və çəki daxil etdikdə BKİ hesablanacaq."; }
+async function verifyPassword(u,p){return false;}
+let sharedPollBusy=false, sharedSignature="", stateSignature="";
+async function loadShared(silent=false){const r=await api("shared");const next=r.shared||{};const sig=JSON.stringify(next);const changed=sig!==sharedSignature;sharedData=next;sharedSignature=sig;if(Array.isArray(sharedData.shifts))SHIFT_LISTS=sharedData.shifts;if(sharedData.leave)LEAVE_LISTS=sharedData.leave;if(Object.prototype.hasOwnProperty.call(sharedData,"serviceStart"))state.__serviceStart=sharedData.serviceStart||"";const n=$("global-notice");n.textContent=sharedData.notice||"";n.classList.toggle("hidden",!n.textContent);if(changed&&silent){if(!$ ("v-shifts").classList.contains("hidden"))renderShiftList();if(!$ ("v-leave").classList.contains("hidden"))renderLeave();if(!$ ("v-service").classList.contains("hidden"))renderService();}}
+async function pollShared(){if(!apiToken||sharedPollBusy||document.hidden)return;sharedPollBusy=true;try{await loadShared(true);const r=await api("state");const next=r.state||{};const sig=JSON.stringify(next);if(stateSignature&&sig!==stateSignature){state=next;stateSignature=sig;render();}else if(!stateSignature){stateSignature=sig;}}catch(e){console.warn("Bulud sinxronizasiyası:",e.message);}finally{sharedPollBusy=false;}}
+setInterval(pollShared,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollShared();});
+async function publishShared(){if(!isAdmin())throw new Error("Yalnız admin dəyişiklik edə bilər.");const data={shifts:SHIFT_LISTS,leave:LEAVE_LISTS,serviceStart:sharedData.serviceStart||state.__serviceStart||"",notice:$("admin-notice").value.trim()};await api("shared","POST",{shared:data});sharedData=data;}
+
+async function saveProfile(){const err=$("pr-error"),name=$("pr-name").value.trim(),login=$("pr-login").value.trim().toLowerCase(),height=$("pr-height").value.trim(),weight=$("pr-weight").value.trim(),currentPassword=$("pr-current").value,newPassword=$("pr-newpass").value,confirmPassword=$("pr-confirm").value;err.textContent="";if(!name){err.textContent="Ad və soyadı daxil et.";return;}if(height&&(Number(height)<100||Number(height)>230)){err.textContent="Boy 100–230 sm aralığında olmalıdır.";return;}if(weight&&(Number(weight)<30||Number(weight)>300)){err.textContent="Çəki 30–300 kq aralığında olmalıdır.";return;}try{const r=await api("profile","POST",{name,login,height,weight,currentPassword,newPassword,confirmPassword});const nu=r.username||me;localStorage.setItem(profileKey(nu),JSON.stringify({name,height,weight}));if(nu!==me)me=nu;$ ("who").textContent=name;$ ("home-who").textContent=name;$ ("profile-open").textContent=name.split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();$("pr-login").value=me;$("pr-current").value=$("pr-newpass").value=$("pr-confirm").value="";err.style.color="var(--ok)";err.textContent="Profil məlumatları yadda saxlanıldı.";}catch(e){err.textContent=e.message;}}
+
+function isAdmin(){ return apiRole === "admin"; }
+async function renderAdmin(){const list=$("admin-users");if(!list)return;try{const r=await api("admin/users");list.innerHTML=r.users.length?r.users.map(x=>'<div class="admin-user">'+(x.display_name||x.username)+' · @'+x.username+'</div>').join(""):'<p class="muted">Hələ qeydiyyatdan keçmiş istifadəçi yoxdur.</p>';}catch(e){list.innerHTML='<p class="muted">'+e.message+'</p>';}$("admin-notice").value=sharedData.notice||"";$("admin-shared").value=JSON.stringify({shifts:SHIFT_LISTS,leave:LEAVE_LISTS,serviceStart:sharedData.serviceStart||state.__serviceStart||""},null,2);}
+
+function enter(u){me=u;loadState();if(sharedData.serviceStart)state.__serviceStart=sharedData.serviceStart;$("admin-menu").classList.toggle("hidden",!isAdmin());cur="Sinə";opened.clear();const t=new Date();vy=t.getFullYear();vm=t.getMonth();const prof=getProfile(u);$("who").textContent=prof.name||u;$("home-who").textContent=prof.name||u;$("profile-open").textContent=(prof.name||u).split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"👤";$("login").classList.add("hidden");$("app").classList.remove("hidden");delAsk=null;render();show("home");}
+function loadState(){state=window.__loadedState||{};stateSignature=JSON.stringify(state);window.__loadedState=null;}
+function save(){try{stateSignature=JSON.stringify(state);localStorage.setItem("idman:"+me,JSON.stringify(state));api("state","POST",{state}).catch(e=>console.warn(e));}catch(e){}}
+
+function showTab(tab){
+  const isRegister = tab === "reg";
+  $("fin").classList.toggle("hidden", isRegister);
+  $("freg").classList.toggle("hidden", !isRegister);
+  $("tin").classList.toggle("on", !isRegister);
+  $("treg").classList.toggle("on", isRegister);
+  $("err").textContent = "";
+  $("err2").textContent = "";
+  if (isRegister) $("ru").focus({preventScroll:true});
+  else $("u").focus({preventScroll:true});
+}
+
+async function register(){const u=$("ru").value.trim().toLowerCase(),p=$("rp").value,p2=$("rp2").value,e=$("err2");e.style.color="";if(!/^[a-z0-9_.əöüğışç]{3,20}$/.test(u)){e.textContent="İstifadəçi adı 3–20 simvol olmalıdır; boşluq istifadə etmə.";return;}if(p.length<4){e.textContent="Parol ən azı 4 simvol olmalıdır.";return;}if(p!==p2){e.textContent="Parollar uyğun gəlmir.";return;}try{const r=await api("register","POST",{username:u,password:p,name:u});apiToken=r.token;apiRole=r.role;localStorage.setItem("mtt-api-token",apiToken);localStorage.setItem(profileKey(u),JSON.stringify(r.profile||{name:u}));$("ru").value=$("rp").value=$("rp2").value="";showTab("in");$("u").value=u;$("p").value="";$("err").style.color="var(--ok)";$("err").textContent="Qeydiyyat uğurludur. İndi daxil ola bilərsən.";}catch(x){e.textContent=x.message;}}
+function fillRemembered(){$("u").value="";$("p").value="";$("rem").checked=false;}
+async function login(){const u=$("u").value.trim().toLowerCase(),p=$("p").value;try{const r=await api("login","POST",{username:u,password:p});apiToken=r.token;apiRole=r.role;localStorage.setItem("mtt-api-token",apiToken);localStorage.setItem(profileKey(u),JSON.stringify(r.profile||{name:u}));const st=await api("state");window.__loadedState=st.state||{};await loadShared();$("err").textContent="";$("p").value="";enter(u);if(isAdmin())renderAdmin();}catch(e){$("err").style.color="";$("err").textContent=e.message;}}
+
+async function logout() {
+  try{if(apiToken)await api("logout","POST",{});}catch(e){}
+  apiToken="";apiRole="user";sharedData={};sharedSignature="";localStorage.removeItem("mtt-api-token");
+  $("app").classList.add("hidden"); $("login").classList.remove("hidden");
+  fillRemembered();
+}
+
+function render() {
+  $("tabs").innerHTML = "";
+  Object.keys(PLAN).forEach(k => {
+    const b = document.createElement("button");
+    b.className = "tab" + (k === cur ? " on" : ""); b.textContent = k;
+    b.onclick = () => { cur = k; render(); };
+    $("tabs").appendChild(b);
+  });
+  const items = PLAN[cur], done = state[cur] || [];
+  $("ttl").textContent = cur + " günü";
+  $("list").innerHTML = "";
+  items.forEach((it, i) => {
+    const key = cur + i, d = DETAIL[it[0]] || DETAIL[it[0].split(" (")[0]];
+    const box = document.createElement("div"); box.className = "item";
+    const row = document.createElement("label");
+    row.className = "ex" + (done.includes(i) ? " done" : "");
+    row.style.margin = "0"; row.style.color = "inherit";
+    row.innerHTML = '<input type="checkbox"' + (done.includes(i) ? " checked" : "") + '><div><b></b><span></span></div><div class="sets"></div>';
+    row.querySelector("b").textContent = it[0];
+    row.querySelector("span").textContent = it[1];
+    row.querySelector(".sets").textContent = it[2];
+    row.querySelector("input").onchange = e => {
+      const s = new Set(state[cur] || []);
+      e.target.checked ? s.add(i) : s.delete(i);
+      state[cur] = [...s]; save(); render();
+    };
+    box.appendChild(row);
+    if (d) {
+      const btn = document.createElement("button");
+      btn.className = "how"; btn.textContent = opened.has(key) ? "Bağla ▲" : "Necə edilir? ▼";
+      btn.onclick = () => { opened.has(key) ? opened.delete(key) : opened.add(key); render(); };
+      box.appendChild(btn);
+      if (opened.has(key)) {
+        box.appendChild(panel(it[0].replace(/ \(.*\)/, ""), d));
+      }
+    }
+    $("list").appendChild(box);
+  });
+  const n = (state[cur] || []).length;
+  $("cnt").textContent = n + " / " + items.length;
+  $("fill").style.width = (n / items.length * 100) + "%";
+  renderCal();
+}
+
+$("go").onclick = login;
+$("p").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+$("u").addEventListener("keydown", e => { if (e.key === "Enter") $("p").focus(); });
+$("out").onclick = logout;
+$("tin").onclick = () => showTab("in");
+$("pm").onclick = () => { vm--; if (vm < 0) { vm = 11; vy--; } renderCal(); };
+$("nm").onclick = () => { vm++; if (vm > 11) { vm = 0; vy++; } renderCal(); };
+$("today").onclick = () => toggleDay(todayStr());
+$("service-save").onclick = saveServicePlan;
+$("spm").onclick = () => { serviceMonth--; if(serviceMonth<0){serviceMonth=11;serviceMonthYear--;} renderService(); };
+$("snm").onclick = () => { serviceMonth++; if(serviceMonth>11){serviceMonth=0;serviceMonthYear++;} renderService(); };
+$("drawer-groups").innerHTML = Object.keys(GROUPS).map(k => '<button class="drawer-btn" data-v="g:' + k + '"><span class="di">' + GROUPS[k][1] + '</span>' + GROUPS[k][0] + '</button>').join("");
+function openDrawer(){ $("menu").classList.add("open"); $("drawer-shade").classList.remove("hidden"); }
+function closeDrawer(){ $("menu").classList.remove("open"); $("drawer-shade").classList.add("hidden"); }
+$("bg").onclick = openDrawer; $("drawer-close").onclick = closeDrawer; $("drawer-shade").onclick = closeDrawer;
+document.querySelectorAll(".drawer-btn").forEach(b => b.onclick = () => { show(b.dataset.v); closeDrawer(); });
+$("profile-open").onclick = () => show("profile");
+document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>show(b.dataset.home)); $("bottom-profile").onclick=()=>show("profile");
+document.querySelectorAll("[data-shift]").forEach(b=>b.onclick=()=>{selectedShift=Number(b.dataset.shift);renderShiftList();});
+$("admin-save").onclick=async()=>{if(!isAdmin())return;try{sharedData.notice=$("admin-notice").value.trim();await publishShared();$("admin-status").textContent="Elan bütün istifadəçilər üçün yadda saxlanıldı.";const n=$("global-notice");n.textContent=sharedData.notice;n.classList.toggle("hidden",!n.textContent);}catch(e){$("admin-status").textContent="Xəta: "+e.message;}};
+$("admin-shared-save").onclick=async()=>{if(!isAdmin())return;try{const d=JSON.parse($("admin-shared").value);if(!Array.isArray(d.shifts)||d.shifts.length!==3||!d.leave||typeof d.leave!=="object")throw new Error("JSON quruluşu düzgün deyil: shifts (3 siyahı) və leave tələb olunur.");SHIFT_LISTS=d.shifts;LEAVE_LISTS=d.leave;sharedData.serviceStart=d.serviceStart||"";await publishShared();$("admin-shared-status").textContent="Dəyişikliklər bütün istifadəçilər üçün yadda saxlanıldı.";renderShiftList();renderLeave();}catch(e){$("admin-shared-status").textContent="Xəta: "+e.message;}};
+
+$("nsave").onclick = addNote;
+$("pr-save").onclick = saveProfile;
+["pr-height","pr-weight"].forEach(id => $(id).addEventListener("input", updateBMI));
+$("treg").onclick = () => showTab("reg");
+$("reg").onclick = register;
+$("rp2").addEventListener("keydown", e => { if (e.key === "Enter") register(); });
+fillRemembered();
+
+$("reset").onclick = () => { state[cur] = []; save(); render(); };
+</script>
+
+<script>
+// iOS Safari: block pinch and gesture zoom in every app section.
+(function lockPinchZoom(){
+  const stop = (e) => { if (e.cancelable) e.preventDefault(); };
+  document.addEventListener('gesturestart', stop, {passive:false});
+  document.addEventListener('gesturechange', stop, {passive:false});
+  document.addEventListener('gestureend', stop, {passive:false});
+  document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) stop(e); }, {passive:false});
+})();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

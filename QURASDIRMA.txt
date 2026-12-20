@@ -1,0 +1,30 @@
+MTT — ONLAYN QURAŞDIRMA
+
+VACİB: Mövcud index.html dizaynı və tətbiqin bölmələri saxlanılıb. İstifadəçi hesabları, fərdi qeydlər və ortaq MTT məlumatları artıq server API-si vasitəsilə saxlanmaq üçün hazırlanıb.
+
+1) Cloudflare D1
+- Cloudflare Dashboard -> Storage & databases -> D1 SQL Database bölməsinə keçin.
+- Mövcud D1 bazanızdan istifadə edin (wrangler.jsonc faylında ID yazılıb) və SQL Console açın.
+- schema.sql faylının bütün mətnini SQL Console-a yapışdırıb Execute edin.
+- Əgər bu D1 bazasında əvvəlki eyni adlı cədvəllər varsa, əvvəlcə strukturu yoxlayın; mövcud cədvəlləri silməyin.
+
+2) Deploy
+Bu paket adi “Upload static files” paketi deyil: server kodu (worker.js) və D1 binding tələb edir.
+- Cloudflare Workers & Pages -> Create -> Workers -> Import/Deploy a Worker (Wrangler ilə deploy etmək də olar).
+- Faylları layihəyə olduğu kimi yerləşdirin; wrangler.jsonc-dəki D1 database_id-nin sizin D1 bazanızla eyni olduğunu yoxlayın.
+- Deploy edin. Worker konfiqurasiyasında D1 binding adı DB, static assets binding adı ASSETS olmalıdır.
+- Worker static assets-i kökündən xidmət edir, /api/* sorğularını worker.js emal edir.
+
+3) İlk admin
+- Deploy-dan sonra saytın qeydiyyat səhifəsində ilk hesabı yaradın. İlk yaradılan hesab avtomatik admin olur.
+- Sonrakı qeydiyyatlar adi istifadəçi olur.
+- Admin hesabını etibarlı saxlayın. İlk hesabı yaratdıqdan sonra ictimai qeydiyyatı bağlamaq istəyirsinizsə, bunu ayrıca əlavə edə bilərik.
+
+4) Sinxronlaşma
+- Tətbiqin əsas məlumatları (məşq qeydləri, irəliləyiş, cədvəllər və digər bölmələrin vəziyyəti) ortaq serverdə saxlanır və bütün istifadəçilər eyni məlumatları görür.
+- Adminin paylaşılmış növbə/məzuniyyət/xidmət başlanğıcı/elanın məlumatları da bütün hesablara ortaqdır. İstifadəçilərin profil adları və parolları isə hər hesab üçün ayrıdır.
+- Ortaq məlumatlar digər açıq cihazlarda təxminən 20 saniyə ərzində yenilənir.
+
+QEYD
+- Köhnə versiyada brauzerin localStorage yaddaşında olan hesablar başqa cihazlara köçmür. Yeni onlayn versiyada istifadəçilər yenidən qeydiyyatdan keçməlidir. Köhnə brauzer məlumatları avtomatik silinmir.
+- Bu paketdə əvvəlki vizual elementlər və mövcud şəkil/ikon faylları saxlanılıb.
