@@ -32,3 +32,9 @@ CREATE TABLE IF NOT EXISTS shared_app_state (
   state_json TEXT NOT NULL DEFAULT '{}',
   updated_at INTEGER NOT NULL
 );
+
+-- Admin tərəfindən təsdiqlənmiş hesablar (admin özü həmişə təsdiqlidir)
+CREATE TABLE IF NOT EXISTS approved_users (
+  username TEXT PRIMARY KEY REFERENCES users(username) ON UPDATE CASCADE ON DELETE CASCADE,
+  approved_at INTEGER NOT NULL
+);

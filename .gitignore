@@ -1,0 +1,4 @@
+mtt-siyahilar*.json
+node_modules/
+.wrangler/
+.dev.vars

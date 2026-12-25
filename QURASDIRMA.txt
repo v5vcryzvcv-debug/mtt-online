@@ -1,30 +1,24 @@
 MTT — ONLAYN QURAŞDIRMA
 
-VACİB: Mövcud index.html dizaynı və tətbiqin bölmələri saxlanılıb. İstifadəçi hesabları, fərdi qeydlər və ortaq MTT məlumatları artıq server API-si vasitəsilə saxlanmaq üçün hazırlanıb.
+QOVLUQLAR
+- public/     internetə açıq fayllar (səhifə, dizayn, şəkillər). Bura əməkdaş məlumatı yazma.
+- worker.js   server kodu (/api/*)
+- schema.sql  D1 cədvəlləri
 
-1) Cloudflare D1
-- Cloudflare Dashboard -> Storage & databases -> D1 SQL Database bölməsinə keçin.
-- Mövcud D1 bazanızdan istifadə edin (wrangler.jsonc faylında ID yazılıb) və SQL Console açın.
-- schema.sql faylının bütün mətnini SQL Console-a yapışdırıb Execute edin.
-- Əgər bu D1 bazasında əvvəlki eyni adlı cədvəllər varsa, əvvəlcə strukturu yoxlayın; mövcud cədvəlləri silməyin.
+1) Cloudflare
+- wrangler.jsonc-dəki D1 database_id sizin D1 bazanızla eyni olmalıdır.
+- Binding adları: DB (D1) və ASSETS (statik fayllar).
+- Cədvəllər ilk sorğuda avtomatik yaradılır, mövcud cədvəllərə toxunulmur.
 
-2) Deploy
-Bu paket adi “Upload static files” paketi deyil: server kodu (worker.js) və D1 binding tələb edir.
-- Cloudflare Workers & Pages -> Create -> Workers -> Import/Deploy a Worker (Wrangler ilə deploy etmək də olar).
-- Faylları layihəyə olduğu kimi yerləşdirin; wrangler.jsonc-dəki D1 database_id-nin sizin D1 bazanızla eyni olduğunu yoxlayın.
-- Deploy edin. Worker konfiqurasiyasında D1 binding adı DB, static assets binding adı ASSETS olmalıdır.
-- Worker static assets-i kökündən xidmət edir, /api/* sorğularını worker.js emal edir.
+2) İlk admin
+- Bazada hesab yoxdursa, ilk qeydiyyatdan keçən hesab admin olur. Ona görə deploy-dan dərhal sonra öz hesabınızı yaradın.
+- Sonrakı hesablar Admin panelində təsdiqlənənə qədər daxil ola bilmir.
 
-3) İlk admin
-- Deploy-dan sonra saytın qeydiyyat səhifəsində ilk hesabı yaradın. İlk yaradılan hesab avtomatik admin olur.
-- Sonrakı qeydiyyatlar adi istifadəçi olur.
-- Admin hesabını etibarlı saxlayın. İlk hesabı yaratdıqdan sonra ictimai qeydiyyatı bağlamaq istəyirsinizsə, bunu ayrıca əlavə edə bilərik.
+3) Növbə və məzuniyyət siyahıları
+- Siyahılar kodda deyil, D1 bazasında saxlanır və yalnız təsdiqlənmiş istifadəçilərə göstərilir.
+- Admin paneli -> "Növbə və məzuniyyət siyahıları" -> siyahı faylını seçin -> "Hamı üçün yayımla".
+- Siyahı faylını GitHub-a yükləməyin.
 
 4) Sinxronlaşma
-- Tətbiqin əsas məlumatları (məşq qeydləri, irəliləyiş, cədvəllər və digər bölmələrin vəziyyəti) ortaq serverdə saxlanır və bütün istifadəçilər eyni məlumatları görür.
-- Adminin paylaşılmış növbə/məzuniyyət/xidmət başlanğıcı/elanın məlumatları da bütün hesablara ortaqdır. İstifadəçilərin profil adları və parolları isə hər hesab üçün ayrıdır.
-- Ortaq məlumatlar digər açıq cihazlarda təxminən 20 saniyə ərzində yenilənir.
-
-QEYD
-- Köhnə versiyada brauzerin localStorage yaddaşında olan hesablar başqa cihazlara köçmür. Yeni onlayn versiyada istifadəçilər yenidən qeydiyyatdan keçməlidir. Köhnə brauzer məlumatları avtomatik silinmir.
-- Bu paketdə əvvəlki vizual elementlər və mövcud şəkil/ikon faylları saxlanılıb.
+- Məşq qeydləri, təqvim və qeydlər bütün istifadəçilər üçün ortaqdır.
+- Dəyişikliklər digər açıq cihazlarda təxminən 20 saniyəyə yenilənir.

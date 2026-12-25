@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MTT">
+<meta name="theme-color" content="#0b0d10">
+<meta name="robots" content="noindex, nofollow">
+<title>MTT | Çevik Polis Alayı</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 7.6-8 9-4.7-1.400-8-4.500-8-9V6z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.4-4 3-6 6.500-6s6.100 2 6.500 6M16 4.800a3.500 3.500 0 010 6.400M18 14.500c2.100.8 3.300 2.700 3.500 5.500"/></symbol>
+  <symbol id="i-leave" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M18.700 5.300L17 7M7 17l-1.700 1.700"/></symbol>
+  <symbol id="i-gym" viewBox="0 0 24 24"><path d="M7 6v12M17 6v12M3.500 9v6M20.500 9v6M7 12h10"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7M9 15.500l2 2 4-4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.500h14v17H5zM8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c.6-4.200 3.700-6.500 8-6.500s7.400 2.300 8 6.500"/></symbol>
+  <symbol id="i-admin" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v9.500H5zM8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.500 5.500L16 12l-6.500 6.500"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M5.500 9.500L12 16l6.500-6.500"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H4.500v16H10M9 12h11.500M16.500 8l4 4-4 4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
+</svg>
+
+<main id="login">
+  <section class="auth-hero">
+    <img src="icons/cevik-logo-transparent.png" alt="DİN Çevik Polis Alayı" width="88" height="112">
+    <div><h1>MTT</h1><p>Çevik Polis Alayı</p><small>Məşq və Təşkilat Tətbiqi</small></div>
+  </section>
+  <section class="auth-card">
+    <div class="segment">
+      <button class="seg on" id="tin" type="button">Daxil ol</button>
+      <button class="seg" id="treg" type="button">Qeydiyyat</button>
+    </div>
+    <form id="fin" novalidate>
+      <label for="u">İstifadəçi adı</label>
+      <div class="field"><svg class="ic"><use href="#i-user"/></svg><input id="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <label for="p">Parol</label>
+      <div class="field"><svg class="ic"><use href="#i-lock"/></svg><input id="p" type="password" autocomplete="current-password"><button class="eye" type="button" data-eye="p" aria-label="Parolu göstər"><svg class="ic"><use href="#i-eye"/></svg></button></div>
+      <label class="check"><input type="checkbox" id="rem" checked> Məni xatırla</label>
+      <div class="err" id="err" role="status"></div>
+      <button class="btn" id="go" type="submit">Daxil ol</button>
+    </form>
+    <form id="freg" class="hidden" novalidate>
+      <label for="ru">İstifadəçi adı</label>
+      <div class="field"><svg class="ic"><use href="#i-user"/></svg><input id="ru" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <label for="rp">Parol (ən azı 4 simvol)</label>
+      <div class="field"><svg class="ic"><use href="#i-lock"/></svg><input id="rp" type="password" autocomplete="new-password"><button class="eye" type="button" data-eye="rp" aria-label="Parolu göstər"><svg class="ic"><use href="#i-eye"/></svg></button></div>
+      <label for="rp2">Parolu təkrarla</label>
+      <div class="field"><svg class="ic"><use href="#i-lock"/></svg><input id="rp2" type="password" autocomplete="new-password"><button class="eye" type="button" data-eye="rp2" aria-label="Parolu göstər"><svg class="ic"><use href="#i-eye"/></svg></button></div>
+      <div class="err" id="err2" role="status"></div>
+      <button class="btn" id="reg" type="submit">Qeydiyyatdan keç</button>
+    </form>
+  </section>
+</main>
+
+<div id="app" class="hidden">
+  <div class="shade hidden" id="drawer-shade"></div>
+  <nav class="drawer" id="menu" aria-label="Əsas menyu">
+    <div class="drawer-head">
+      <img src="icons/cevik-logo-transparent.png" alt="" width="38" height="48">
+      <div><strong>MTT</strong><span>Çevik Polis Alayı</span></div>
+      <button class="icon-btn" id="drawer-close" aria-label="Menyunu bağla"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <button class="drawer-btn" data-v="home"><svg class="ic"><use href="#i-home"/></svg>Ana səhifə</button>
+    <h2>Xidmət</h2>
+    <button class="drawer-btn" data-v="service"><svg class="ic"><use href="#i-shield"/></svg>Xidmət planı</button>
+    <button class="drawer-btn" data-v="shifts"><svg class="ic"><use href="#i-people"/></svg>Xidmət qrafiki</button>
+    <button class="drawer-btn" data-v="leave"><svg class="ic"><use href="#i-leave"/></svg>Məzuniyyət qrafiki</button>
+    <h2>Məşq</h2>
+    <button class="drawer-btn" data-v="work"><svg class="ic"><use href="#i-gym"/></svg>Məşq proqramı</button>
+    <button class="drawer-btn" data-v="cal"><svg class="ic"><use href="#i-cal"/></svg>Məşq təqvimi</button>
+    <h2>Bədən bölgələri</h2>
+    <div id="drawer-groups"></div>
+    <h2>Hesab</h2>
+    <button class="drawer-btn" data-v="notes"><svg class="ic"><use href="#i-note"/></svg>Qeydlər</button>
+    <button class="drawer-btn" data-v="profile"><svg class="ic"><use href="#i-user"/></svg>Profil və hesab</button>
+    <button class="drawer-btn hidden" id="admin-menu" data-v="admin"><svg class="ic"><use href="#i-admin"/></svg>Admin paneli</button>
+    <button class="drawer-btn out" id="out"><svg class="ic"><use href="#i-out"/></svg>Çıxış et</button>
+  </nav>
+
+  <header class="top">
+    <button class="icon-btn" id="bg" aria-label="Menyu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <h1 id="vt">Ana səhifə</h1>
+    <button class="avatar" id="profile-open" aria-label="Profil"></button>
+  </header>
+
+  <main class="page">
+    <div id="global-notice" class="notice hidden" role="status"></div>
+
+    <div id="v-home">
+      <section class="today">
+        <p id="home-date"></p>
+        <h2 id="home-status"></h2>
+        <p id="home-next"></p>
+        <div class="week" id="home-week"></div>
+      </section>
+      <p class="hello">Salam, <b id="home-who"></b></p>
+      <div class="tiles">
+        <button class="tile" data-home="service"><svg class="ic"><use href="#i-shield"/></svg><span><b>Xidmət planı</b><small>Xidmət və idman günləri</small></span></button>
+        <button class="tile" data-home="shifts"><svg class="ic"><use href="#i-people"/></svg><span><b>Xidmət qrafiki</b><small>Növbələr üzrə siyahı</small></span></button>
+        <button class="tile" data-home="leave"><svg class="ic"><use href="#i-leave"/></svg><span><b>Məzuniyyət qrafiki</b><small>Aylar üzrə siyahı</small></span></button>
+        <button class="tile" data-home="work"><svg class="ic"><use href="#i-gym"/></svg><span><b>Məşq proqramı</b><small>Hərəkətlər və izahlar</small></span></button>
+        <button class="tile" data-home="cal"><svg class="ic"><use href="#i-cal"/></svg><span><b>Məşq təqvimi</b><small id="home-month"></small></span></button>
+        <button class="tile" data-home="notes"><svg class="ic"><use href="#i-note"/></svg><span><b>Qeydlər</b><small id="home-notes"></small></span></button>
+      </div>
+    </div>
+
+    <div id="v-work" class="hidden">
+      <div class="segment" id="tabs"></div>
+      <section class="card">
+        <div class="row"><h2 id="ttl"></h2><span class="muted num" id="cnt"></span></div>
+        <div class="bar"><i id="fill"></i></div>
+        <div id="list"></div>
+        <button class="btn quiet" id="reset">İşarələri sıfırla</button>
+      </section>
+    </div>
+
+    <div id="v-cal" class="hidden"><section class="card">
+      <div class="calhead"><button class="icon-btn" id="pm" aria-label="Əvvəlki ay"><svg class="ic"><use href="#i-left"/></svg></button><h2 id="mt"></h2><button class="icon-btn" id="nm" aria-label="Növbəti ay"><svg class="ic"><use href="#i-right"/></svg></button></div>
+      <div class="grid wd" id="wd"></div>
+      <div class="grid" id="cal"></div>
+      <p class="muted num" id="cs"></p>
+      <button class="btn" id="today"></button>
+    </section></div>
+
+    <div id="v-service" class="hidden"><section class="card">
+      <div class="calhead"><button class="icon-btn" id="spm" aria-label="Əvvəlki ay"><svg class="ic"><use href="#i-left"/></svg></button><h2 id="smt"></h2><button class="icon-btn" id="snm" aria-label="Növbəti ay"><svg class="ic"><use href="#i-right"/></svg></button></div>
+      <div class="grid wd" id="swd"></div>
+      <div class="grid" id="scal"></div>
+      <div class="legend"><span><i class="duty"></i>Xidmət günü</span><span><i class="after"></i>Naryaddan sonrakı gün</span><span><i class="sport"></i>İdman günü</span></div>
+      <p class="muted" id="service-note"></p>
+      <div id="service-edit" class="edit hidden">
+        <label for="service-start">İlk xidmət günü</label>
+        <input id="service-start" type="date">
+        <p class="muted">Təqvim bu tarixdən 3 günlük dövrlə hamı üçün hesablanır.</p>
+        <button class="btn" id="service-save">Planı yadda saxla</button>
+      </div>
+    </section></div>
+
+    <div id="v-shifts" class="hidden">
+      <div class="segment">
+        <button class="seg on" data-shift="1">1-ci növbə</button>
+        <button class="seg" data-shift="2">2-ci növbə</button>
+        <button class="seg" data-shift="3">3-cü növbə</button>
+      </div>
+      <section class="card" id="shift-list"></section>
+    </div>
+
+    <div id="v-leave" class="hidden">
+      <div class="months" id="leave-months"></div>
+      <section class="card" id="leave-details"></section>
+    </div>
+
+    <div id="v-grp" class="hidden"><section class="card">
+      <p id="gw" class="warn"></p>
+      <div id="glist"></div>
+    </section></div>
+
+    <div id="v-notes" class="hidden"><section class="card">
+      <label for="ntext">Yeni qeyd</label>
+      <textarea id="ntext"></textarea>
+      <p class="muted">Qeydlər ortaqdır: bütün istifadəçilər görür.</p>
+      <button class="btn" id="nsave">Yadda saxla</button>
+      <p class="muted num" id="ncnt"></p>
+      <div id="nlist"></div>
+    </section></div>
+
+    <div id="v-profile" class="hidden"><section class="card">
+      <div class="two">
+        <div><label for="pr-name">Ad və soyad</label><input id="pr-name" type="text"></div>
+        <div><label for="pr-login">Login</label><input id="pr-login" type="text" autocapitalize="none"></div>
+        <div><label for="pr-height">Boy (sm)</label><input id="pr-height" type="number" min="100" max="230" inputmode="decimal"></div>
+        <div><label for="pr-weight">Çəki (kq)</label><input id="pr-weight" type="number" min="30" max="300" step="0.1" inputmode="decimal"></div>
+      </div>
+      <p class="muted num" id="bmi-view"></p>
+      <h2 class="sub">Parolu dəyiş</h2>
+      <p class="muted">Dəyişmək istəmirsənsə, boş saxla.</p>
+      <label for="pr-current">Hazırkı parol</label><input id="pr-current" type="password" autocomplete="current-password">
+      <label for="pr-newpass">Yeni parol</label><input id="pr-newpass" type="password" autocomplete="new-password">
+      <label for="pr-confirm">Yeni parolu təkrarla</label><input id="pr-confirm" type="password" autocomplete="new-password">
+      <div class="err" id="pr-error" role="status"></div>
+      <button class="btn" id="pr-save">Yadda saxla</button>
+    </section></div>
+
+    <div id="v-admin" class="hidden">
+      <section class="card"><h2>İstifadəçilər</h2><div id="admin-users"></div></section>
+      <section class="card">
+        <h2>Ümumi elan</h2>
+        <label for="admin-notice">Bütün istifadəçilərə görünəcək mətn</label>
+        <textarea id="admin-notice"></textarea>
+        <button class="btn" id="admin-save">Elanı yadda saxla</button>
+        <p class="muted" id="admin-status" role="status"></p>
+      </section>
+      <section class="card">
+        <h2>Növbə və məzuniyyət siyahıları</h2>
+        <label for="admin-file">Siyahı faylını seç (.json)</label>
+        <input id="admin-file" type="file" accept=".json,application/json">
+        <label for="admin-shared">və ya mətni burada dəyiş</label>
+        <textarea id="admin-shared" class="code" spellcheck="false"></textarea>
+        <button class="btn" id="admin-shared-save">Hamı üçün yayımla</button>
+        <p class="muted" id="admin-shared-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <nav class="bottom" aria-label="Qısa menyu">
+    <button data-home="home"><svg class="ic"><use href="#i-home"/></svg>Ana səhifə</button>
+    <button data-home="service"><svg class="ic"><use href="#i-shield"/></svg>Xidmət</button>
+    <button data-home="work"><svg class="ic"><use href="#i-gym"/></svg>Məşq</button>
+    <button data-home="cal"><svg class="ic"><use href="#i-cal"/></svg>Təqvim</button>
+    <button data-home="profile"><svg class="ic"><use href="#i-user"/></svg>Profil</button>
+  </nav>
+</div>
+<div id="toast" class="hidden" role="alert"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,0 @@
-const CACHE_NAME = "mtt-online-v16";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/cevik-logo-transparent.png", "./images/login-hero.webp", ...Array.from({length:16},(_,i)=>`./images/ex-${String(i+1).padStart(2,"0")}.webp`)];
-self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener("fetch", event => { const req = event.request; if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin || new URL(req.url).pathname.startsWith("/api/")) return; event.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => { if (res && res.ok && res.type === "basic") { const copy=res.clone(); caches.open(CACHE_NAME).then(c=>c.put(req,copy)); } return res; }).catch(() => caches.match("./index.html")))); });
